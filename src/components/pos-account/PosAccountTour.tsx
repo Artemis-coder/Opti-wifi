@@ -23,7 +23,7 @@ const STEPS: TourStep[] = [
   {
     target: 'pos:header',
     title: 'Bienvenue dans votre espace',
-    text: 'Ici, vous suivez tout ce qui concerne votre point de vente : les tickets reçus, l’argent collecté et vos commissions. Suivez le guide, il ne prend qu’une minute.',
+    text: 'Ici, vous suivez tout ce qui concerne votre point de vente : les tickets reçus, vos collectes et vos commissions. Suivez le guide, il ne prend qu’une minute.',
   },
   {
     target: 'pos:readonly',
@@ -38,7 +38,7 @@ const STEPS: TourStep[] = [
   {
     target: 'pos:kpis',
     title: 'Vos chiffres clés',
-    text: 'Tickets reçus, total collecté chez vous, écart entre l’attendu et le collecté (en rouge s’il manque de l’argent) et votre commission. Touchez une tuile pour voir le détail.',
+    text: 'Tickets reçus, écart entre l’attendu et le collecté (en rouge s’il manque de l’argent) et votre commission. Touchez une tuile pour voir le détail.',
   },
   {
     target: 'pos:collections',

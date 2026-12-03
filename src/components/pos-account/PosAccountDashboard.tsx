@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowDownLeft, ArrowUpRight, Banknote, CalendarCheck, Compass, Eye, Loader2, MapPin, Percent, Receipt, Store, Ticket } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, CalendarCheck, Compass, Eye, Loader2, MapPin, Percent, Receipt, Store, Ticket } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { StatTile } from '@/components/ui/StatTile';
 import { KpiGrid } from '@/components/ui/KpiGrid';
@@ -118,7 +118,7 @@ export function PosAccountDashboard() {
         ))}
       </div>
 
-      <KpiGrid cols={{ base: 2, lg: 4 }} className={cn('transition-opacity', loading && 'opacity-60')} data-tour="pos:kpis">
+      <KpiGrid cols={{ base: 2, lg: 3 }} className={cn('transition-opacity', loading && 'opacity-60')} data-tour="pos:kpis">
         <StatTile
           label="Tickets reçus"
           value={formatNumber(m?.tickets_received ?? 0)}
@@ -128,14 +128,6 @@ export function PosAccountDashboard() {
           href="/allocations"
         />
         <StatTile
-          label="Total collecté"
-          value={money(m?.collected ?? 0)}
-          icon={Banknote}
-          accent="emerald"
-          hint={m?.collections ? `${m.collections} collecte${m.collections > 1 ? 's' : ''} ${scope}` : `Aucune collecte ${scope}`}
-          href="/collections"
-        />
-        <StatTile
           label="Écart"
           value={`${(m?.gap ?? 0) > 0 ? '+' : ''}${money(m?.gap ?? 0)}`}
           icon={CalendarCheck}
@@ -143,8 +135,10 @@ export function PosAccountDashboard() {
           alert={gapAlert}
           hint={
             m?.gap_count
-              ? `${m.gap_count} collecte${m.gap_count > 1 ? 's' : ''} avec écart · attendu ${money(m.expected)}`
-              : `Aucun écart · attendu ${money(m?.expected ?? 0)}`
+              ? `${m.gap_count} collecte${m.gap_count > 1 ? 's' : ''} avec écart sur ${m.collections}`
+              : m?.collections
+                ? `Aucun écart sur ${m.collections} collecte${m.collections > 1 ? 's' : ''}`
+                : `Aucune collecte ${scope}`
           }
         />
         <StatTile label="Ma commission" value={money(m?.commission ?? 0)} icon={Percent} accent="indigo" hint={`Total ${scope}`} href="/commissions" />
