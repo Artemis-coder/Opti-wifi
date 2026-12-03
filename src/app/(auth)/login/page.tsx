@@ -161,7 +161,7 @@ export default function LoginPage() {
     }
 
     if (!findCountry(country) || !isValidNationalNumber(phone)) {
-      setError('Numéro de téléphone invalide : choisissez le pays puis saisissez le numéro (6 à 14 chiffres).');
+      setError('Numéro WhatsApp invalide : choisissez le pays puis saisissez le numéro (6 à 14 chiffres).');
       return;
     }
 
@@ -404,13 +404,14 @@ export default function LoginPage() {
               onChange={(e) => setNom(e.target.value)}
               required
             />
+            {/* Numéro WhatsApp : canal de contact et de relance du client */}
             <PhoneField
-              label="Téléphone"
+              label="Numéro WhatsApp"
               country={country}
               onCountryChange={setCountry}
               number={phone}
               onNumberChange={setPhone}
-              helperText="Choisissez le pays (drapeau) puis saisissez le numéro."
+              helperText="Le numéro sur lequel vous utilisez WhatsApp : nous vous y contacterons pour votre compte."
               required
             />
             <Input

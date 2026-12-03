@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <strong>Version actuelle : v1.26.2</strong> — <a href="./RELEASE_NOTES_v1.26.2.md">notes de version</a>
+  <strong>Version actuelle : v1.26.3</strong> — <a href="./RELEASE_NOTES_v1.26.3.md">notes de version</a>
 </p>
 
 ---
