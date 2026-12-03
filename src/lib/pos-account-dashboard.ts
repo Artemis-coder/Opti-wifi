@@ -16,8 +16,6 @@ export interface PosAccountDashboard {
   pos: { id: string; name: string; city: string | null; address: string | null; space: string | null; collector: string | null } | null;
   totals: {
     tickets_received: number;
-    collected: number;
-    expected: number;
     gap: number;
     /** Nombre de collectes dont le montant collecté diffère du montant attendu. */
     gap_count: number;
@@ -37,7 +35,8 @@ export interface PosAccountDashboard {
   }[];
 }
 
-const EMPTY_TOTALS = { tickets_received: 0, collected: 0, expected: 0, gap: 0, gap_count: 0, commission: 0, collections: 0 };
+// Pas de total collecté ni attendu : le chiffre d'affaires de l'opérateur n'est jamais envoyé au point de vente
+const EMPTY_TOTALS = { tickets_received: 0, gap: 0, gap_count: 0, commission: 0, collections: 0 };
 
 export async function getPosAccountDashboard(
   posId: string | null,
@@ -72,8 +71,6 @@ export async function getPosAccountDashboard(
     query(
       `SELECT COUNT(*)::int AS n,
               COUNT(*) FILTER (WHERE c.difference <> 0)::int AS gap_count,
-              COALESCE(SUM(c.montant_collecte), 0)::float AS collected,
-              COALESCE(SUM(c.montant_attendu), 0)::float AS expected,
               COALESCE(SUM(c.difference), 0)::float AS gap,
               COALESCE(SUM(c.commission), 0)::float AS commission
          FROM collections c WHERE ${collected}`,
@@ -105,8 +102,6 @@ export async function getPosAccountDashboard(
       : null,
     totals: {
       tickets_received: Number(tickets.rows[0]?.n || 0),
-      collected: Number(t.collected || 0),
-      expected: Number(t.expected || 0),
       gap: Number(t.gap || 0),
       gap_count: Number(t.gap_count || 0),
       commission: Number(t.commission || 0),
