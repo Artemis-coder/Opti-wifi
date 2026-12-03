@@ -1,3 +1,4 @@
+import { CLIENT_STATUS_SQL, LATEST_SUBSCRIPTION_JOIN, OFFER_END_SQL, OFFER_STATUS_SQL } from '@/lib/platform-client-status';
 import { createServerClient } from '@/lib/supabase/server';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
@@ -155,8 +156,34 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   ]);
   const trialPlan = trialPlanRes.rows[0];
 
+  // Situation du client pour la relance WhatsApp (mêmes règles que la liste des clients)
+  const relanceRes = await query(
+    `SELECT ${CLIENT_STATUS_SQL} AS client_status, ${OFFER_STATUS_SQL} AS offer_status, ${OFFER_END_SQL} AS offer_end_date,
+            COALESCE(p.name, 'Aucun') AS plan_name,
+            (SELECT COUNT(*) FROM wifi_spaces x WHERE x.organization_id = o.id)::int AS spaces,
+            (SELECT COUNT(*) FROM points_of_sale x WHERE x.organization_id = o.id)::int AS pos,
+            (SELECT COUNT(*) FROM ticket_types x WHERE x.organization_id = o.id)::int AS ticket_types,
+            (SELECT COUNT(*) FROM ticket_allocations x WHERE x.organization_id = o.id)::int AS allocations,
+            (SELECT COUNT(*) FROM collections x WHERE COALESCE(x.organization_id, x.organisation_id) = o.id)::int AS collections
+       FROM organizations o
+       ${LATEST_SUBSCRIPTION_JOIN}
+       LEFT JOIN subscription_plans p ON p.id = s.plan_id
+      WHERE o.id = $1`,
+    [id]
+  );
+  const r = relanceRes.rows[0];
+
   return NextResponse.json({
     data: {
+      relance: r
+        ? {
+            client_status: r.client_status,
+            offer_status: r.offer_status,
+            offer_end_date: r.offer_end_date,
+            plan_name: r.plan_name,
+            setup: { spaces: r.spaces, pos: r.pos, ticket_types: r.ticket_types, allocations: r.allocations, collections: r.collections },
+          }
+        : null,
       trial_offer: trialPlan
         ? { plan_id: trialPlan.id, plan_name: trialPlan.name, days: Number(trialPlan.trial_days), used: trialUsed }
         : null,

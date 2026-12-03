@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     const country = findCountry(typeof countryCode === 'string' ? countryCode : '');
     if (!country || typeof nationalPhone !== 'string' || !isValidNationalNumber(nationalPhone)) {
       return NextResponse.json(
-        { error: 'Numéro de téléphone invalide : choisissez le pays puis saisissez le numéro (6 à 14 chiffres).' },
+        { error: 'Numéro WhatsApp invalide : choisissez le pays puis saisissez le numéro (6 à 14 chiffres).' },
         { status: 400 }
       );
     }

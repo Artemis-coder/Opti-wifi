@@ -27,6 +27,7 @@ import { OrganizationStatus } from "@/types/platform";
 import { ResponsiveTable } from "@/components/ui/ResponsiveTable";
 import { confirmAction } from "@/components/ui/ConfirmDialog";
 import { ExportClientsModal } from "./ExportClientsModal";
+import { WhatsAppRelanceButton } from "@/components/platform/WhatsAppRelanceButton";
 import {
   CLIENT_STATUS_LABELS,
   OFFER_STATUS_LABELS,
@@ -50,6 +51,12 @@ interface ClientOrg {
   client_status: ClientStatus;
   offer_status: OfferStatus;
   offer_end_date?: string | null;
+  // Mise en place de l'espace (relance « premiers pas »)
+  spaces_count?: number;
+  pos_count?: number;
+  ticket_types_count?: number;
+  allocations_count?: number;
+  collections_count?: number;
 }
 
 interface ClientCounts {
@@ -421,7 +428,7 @@ function PlatformClientsContent() {
               <thead className="bg-default text-muted font-semibold">
                 <tr>
                   <th className="px-2.5 py-3 truncate">Client</th>
-                  <th className="px-2.5 py-3 truncate">Téléphone</th>
+                  <th className="px-2.5 py-3 truncate">WhatsApp</th>
                   <th className="px-2.5 py-3 truncate">Email</th>
                   <th className="px-2.5 py-3 truncate">Responsable</th>
                   <th className="px-2.5 py-3 truncate">Offre</th>
@@ -447,10 +454,13 @@ function PlatformClientsContent() {
                       </td>
                       <td className="px-2.5 py-3">
                         {client.phone ? (
+                          // Numéro WhatsApp saisi à l'inscription : ouvre la conversation pour relancer le client
                           <a
-                            href={`tel:${client.phone.replace(/\s/g, "")}`}
+                            href={`https://wa.me/${client.phone.replace(/\D/g, "")}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="font-semibold text-foreground hover:text-accent tabular-nums"
-                            title="Appeler"
+                            title="Écrire sur WhatsApp"
                           >
                             {client.phone}
                           </a>
@@ -495,6 +505,25 @@ function PlatformClientsContent() {
                       </td>
                       <td className="px-2.5 py-3 text-right">
                         <div className="flex items-center justify-end gap-1.5">
+                          <WhatsAppRelanceButton
+                            compact
+                            client={{
+                              name: client.name,
+                              contact_name: client.contact_name,
+                              phone: client.phone,
+                              client_status: client.client_status,
+                              offer_status: client.offer_status,
+                              offer_end_date: client.offer_end_date,
+                              plan_name: client.plan_name,
+                              setup: {
+                                spaces: client.spaces_count ?? 0,
+                                pos: client.pos_count ?? 0,
+                                ticket_types: client.ticket_types_count ?? 0,
+                                allocations: client.allocations_count ?? 0,
+                                collections: client.collections_count ?? 0,
+                              },
+                            }}
+                          />
                           {client.status === "pending_approval" && (
                             <Button
                               variant="primary"

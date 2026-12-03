@@ -54,7 +54,13 @@ export async function GET(request: Request) {
                 s.trial_end AS subscription_trial_end,
                 ${CLIENT_STATUS_SQL} AS client_status,
                 ${OFFER_STATUS_SQL} AS offer_status,
-                ${OFFER_END_SQL} AS offer_end_date
+                ${OFFER_END_SQL} AS offer_end_date,
+                -- Mise en place de l'espace (relance WhatsApp « premiers pas »)
+                (SELECT COUNT(*) FROM wifi_spaces x WHERE x.organization_id = o.id)::int AS spaces_count,
+                (SELECT COUNT(*) FROM points_of_sale x WHERE x.organization_id = o.id)::int AS pos_count,
+                (SELECT COUNT(*) FROM ticket_types x WHERE x.organization_id = o.id)::int AS ticket_types_count,
+                (SELECT COUNT(*) FROM ticket_allocations x WHERE x.organization_id = o.id)::int AS allocations_count,
+                (SELECT COUNT(*) FROM collections x WHERE COALESCE(x.organization_id, x.organisation_id) = o.id)::int AS collections_count
            FROM organizations o
            ${LATEST_SUBSCRIPTION_JOIN}
            LEFT JOIN subscription_plans p ON p.id = s.plan_id

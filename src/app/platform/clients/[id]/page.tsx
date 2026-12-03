@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { LicenseActivationModal } from '@/components/platform/LicenseActivationModal';
+import { WhatsAppRelanceButton } from '@/components/platform/WhatsAppRelanceButton';
+import type { RelanceClient } from '@/lib/whatsapp-relance';
 import { useParams, useRouter } from 'next/navigation';
 import {
   ArrowLeft,
@@ -69,6 +71,8 @@ interface ClientDetailData {
     };
   }) | null;
   trial_offer: { plan_id: string; plan_name: string; days: number; used: boolean } | null;
+  /** Situation du client pour la relance WhatsApp */
+  relance: Omit<RelanceClient, 'name' | 'contact_name' | 'phone'> | null;
   subscriptions_history: (Subscription & {
     plan: { id: string; name: string; price: number; currency: string };
   })[];
@@ -248,6 +252,9 @@ export default function ClientDetailPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
+            <WhatsAppRelanceButton
+              client={{ ...(data.relance ?? {}), name: org.name, contact_name: org.contact_name, phone: org.phone }}
+            />
             {org.status !== 'pending_approval' && org.status !== 'cancelled' && org.status !== 'archived' && (
               <Button variant="primary" size="sm" onClick={() => setLicenseModalOpen(true)}>
                 <KeyRound className="size-4" />
@@ -362,8 +369,23 @@ export default function ClientDetailPage() {
             <div className="flex items-start gap-3">
               <Phone className="w-4 h-4 text-muted mt-0.5" />
               <div>
-                <span className="font-semibold text-muted">Téléphone</span>
-                <p className="text-foreground">{org.phone || '—'}</p>
+                <span className="font-semibold text-muted">WhatsApp</span>
+                {org.phone ? (
+                  // Numéro WhatsApp saisi à l'inscription : ouvre la conversation pour relancer le client
+                  <p>
+                    <a
+                      href={`https://wa.me/${org.phone.replace(/\D/g, '')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-foreground hover:text-accent underline-offset-2 hover:underline"
+                      title="Écrire sur WhatsApp"
+                    >
+                      {org.phone}
+                    </a>
+                  </p>
+                ) : (
+                  <p className="text-foreground">—</p>
+                )}
               </div>
             </div>
             <div className="flex items-start gap-3">
