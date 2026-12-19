@@ -15,8 +15,8 @@ import { Roles } from "@/components/Roles";
 import { Showcase } from "@/components/Showcase";
 import { SiteProvider } from "@/components/SiteProvider";
 
-// Contenu géré depuis le back-office : page régénérée au plus toutes les 60 s.
-export const revalidate = 60;
+// Contenu géré depuis le back-office : page régénérée au plus une fois par heure (évite de réveiller la base Neon en continu).
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = (await getSite()).content;

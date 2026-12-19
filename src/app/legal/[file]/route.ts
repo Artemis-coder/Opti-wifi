@@ -2,8 +2,8 @@ import { getLegal } from "@/lib/content";
 import type { LegalSlug } from "@/lib/legal";
 import { renderLegalPdf } from "@/lib/legal-pdf";
 
-// PDF des CGU / CGV, généré à partir du texte en vigueur (back-office) ; régénéré au plus toutes les 60 s.
-export const revalidate = 60;
+// PDF des CGU / CGV, généré à partir du texte en vigueur (back-office) ; régénéré au plus une fois par heure.
+export const revalidate = 3600;
 
 const FILES: Record<string, LegalSlug> = { "optispace-cgu.pdf": "cgu", "optispace-cgv.pdf": "cgv" };
 
