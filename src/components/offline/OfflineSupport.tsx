@@ -36,7 +36,8 @@ export function OfflineSupport() {
 
     // Copie locale des données de l'espace : au chargement si elle date, puis régulièrement
     const syncReplica = () => {
-      if (!navigator.onLine) return;
+      // Onglet caché : pas de copie (la base Neon doit pouvoir se mettre en veille) ; reprise au retour
+      if (!navigator.onLine || document.visibilityState !== 'visible') return;
       void fetch('/api/auth/session', { cache: 'no-store', credentials: 'include' })
         .then((res) => (res.ok ? res.json() : null))
         .then((json) => {

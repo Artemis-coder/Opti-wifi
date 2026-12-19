@@ -20,7 +20,8 @@ interface NotificationItem {
 
 // Rafraîchissement de secours quand le push n'est pas activé (l'onglet doit être visible).
 // Avec le push activé, le service worker prévient l'onglet instantanément.
-const POLL_MS = 10_000;
+// 1 min, et jamais onglet caché : la base Neon doit pouvoir se mettre en veille (quota de calcul).
+const POLL_MS = 60_000;
 
 function timeAgo(date: string): string {
   const s = Math.max(0, Math.round((Date.now() - new Date(date).getTime()) / 1000));
@@ -100,17 +101,22 @@ export function NotificationBell({ className }: { className?: string }) {
         .catch(() => {});
     };
     load();
-    const timer = setInterval(load, POLL_MS);
+    const timer = setInterval(() => {
+      if (document.visibilityState === 'visible') load();
+    }, POLL_MS);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') load();
+    };
     const onSwMessage = (e: MessageEvent) => {
       if (e.data?.type === 'optispace:notification') load();
     };
-    document.addEventListener('visibilitychange', load);
+    document.addEventListener('visibilitychange', onVisible);
     window.addEventListener('focus', load);
     navigator.serviceWorker?.addEventListener('message', onSwMessage);
     return () => {
       cancelled = true;
       clearInterval(timer);
-      document.removeEventListener('visibilitychange', load);
+      document.removeEventListener('visibilitychange', onVisible);
       window.removeEventListener('focus', load);
       navigator.serviceWorker?.removeEventListener('message', onSwMessage);
     };
