@@ -3,8 +3,8 @@ import { LegalPage } from "@/components/LegalPage";
 import { getLegal } from "@/lib/content";
 import { LEGAL_META } from "@/lib/legal";
 
-// Texte géré dans le back-office : page régénérée au plus toutes les 60 s.
-export const revalidate = 60;
+// Texte géré dans le back-office : page régénérée au plus une fois par heure.
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const doc = await getLegal("cgu");

@@ -226,10 +226,10 @@ export function planForPos(plans: Plan[], pos: number): Plan | undefined {
 const CONTENT_API =
   process.env.SITE_CONTENT_API_URL ?? `${process.env.NEXT_PUBLIC_APP_URL ?? APP_URL}/api/public/site-content`;
 
-/** Relu au plus toutes les 60 s ; en cas d'échec, le contenu de secours s'affiche. */
+/** Relu au plus une fois par heure ; en cas d'échec, le contenu de secours s'affiche. */
 export async function getSite(): Promise<Site> {
   try {
-    const res = await fetch(CONTENT_API, { next: { revalidate: 60 }, signal: AbortSignal.timeout(5000) });
+    const res = await fetch(CONTENT_API, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(5000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as { content?: Partial<SiteContent>; plans?: ApiPlan[] };
     const content = { ...DEFAULT_CONTENT, ...data.content } as SiteContent;
