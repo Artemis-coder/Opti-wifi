@@ -106,6 +106,8 @@ export interface TableEntry {
   table: string;
   rows: Record<string, unknown>[];
   at: number;
+  /** Empreinte des données du serveur (absente si la copie a été modifiée sur l'appareil) */
+  etag?: string | null;
 }
 
 export async function tableGet(table: string): Promise<TableEntry | null> {
@@ -116,8 +118,13 @@ export async function tableGet(table: string): Promise<TableEntry | null> {
   }
 }
 
-export async function tablePut(table: string, rows: Record<string, unknown>[], at = Date.now()): Promise<void> {
-  await run(TABLES, 'readwrite', (s) => s.put({ table, rows, at } satisfies TableEntry));
+export async function tablePut(
+  table: string,
+  rows: Record<string, unknown>[],
+  at = Date.now(),
+  etag: string | null = null,
+): Promise<void> {
+  await run(TABLES, 'readwrite', (s) => s.put({ table, rows, at, etag } satisfies TableEntry));
 }
 
 // ── File d'attente des actions hors ligne ──────────────────────────────────
@@ -190,6 +197,7 @@ export async function clearOfflineData({ keepQueue = true }: { keepQueue?: boole
     localStorage.removeItem(LAST_SYNC_KEY);
     localStorage.removeItem('optiwifi_offline_queue');
     sessionStorage.removeItem('optispace:offline-warmup');
+    localStorage.removeItem('optispace:offline-warmup');
     localStorage.removeItem('optispace:offline-replica-at');
   } catch {
     // ignoré

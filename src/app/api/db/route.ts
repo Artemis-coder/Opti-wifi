@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { type NextRequest, NextResponse } from 'next/server';
 import { TableBuilder, makeError, type QuerySpec } from '@/lib/neon/query-builder';
 import { AUTH_COOKIE_NAME } from '@/lib/neon/auth';
@@ -435,6 +436,63 @@ function posPhoneUpdate(spec: QuerySpec): { posId: string; phone: string | null 
   return { posId: idFilter.value as string, phone };
 }
 
+/** Nombre maximal de lectures dans un même appel groupé (copie hors ligne : 11 tables). */
+const MAX_BATCH = 20;
+
+interface BatchItem {
+  spec: Partial<QuerySpec>;
+  /** Empreinte des données déjà présentes sur l'appareil pour cette lecture */
+  etag?: string | null;
+}
+
+/**
+ * Plusieurs lectures en un seul appel (copie hors ligne) : une seule vérification de session,
+ * mêmes règles que pour une lecture seule. Une lecture dont les données n'ont pas changé depuis
+ * la copie de l'appareil (même empreinte) ne renvoie pas ses lignes.
+ */
+async function runBatch(items: unknown, ctx: SessionContext, request: NextRequest): Promise<NextResponse> {
+  if (!Array.isArray(items) || items.length === 0 || items.length > MAX_BATCH) {
+    return NextResponse.json({ data: null, error: makeError('Requête invalide') }, { status: 400 });
+  }
+  const results = await Promise.all(
+    (items as BatchItem[]).map(async (item) => {
+      let spec: QuerySpec;
+      try {
+        if (!item || typeof item !== 'object' || (item.spec?.action ?? 'select') !== 'select') {
+          throw new ForbiddenError('Lecture seule dans un appel groupé');
+        }
+        spec = buildSpec(item.spec, ctx);
+        if (isCollector(ctx)) await restrictToCollector(spec, ctx);
+        if (isPosAccount(ctx)) await restrictToPosAccount(spec, ctx);
+        await assertOwnedReferences(spec, ctx);
+      } catch (err) {
+        const message = err instanceof ForbiddenError ? err.message : 'Requête invalide';
+        const signal = securitySignal(message);
+        if (signal) reportSecurityEvent({ type: signal, request, userId: ctx.userId, detail: message });
+        return { status: 403, data: null, error: makeError(message) };
+      }
+      try {
+        const result = await TableBuilder.fromSpec(spec).execute();
+        if (result.error) {
+          await recordSystemError('api', `${spec.action} ${spec.tableName} : ${result.error.message}`, { route: '/api/db' });
+          return { status: 400, ...result, error: clientError(result.error) };
+        }
+        const data = isPosAccount(ctx) && result.data ? stripHiddenColumns(result.data) : result.data;
+        const etag = createHash('sha1').update(JSON.stringify(data ?? null)).digest('base64url');
+        if (typeof item.etag === 'string' && item.etag === etag) return { status: 200, unchanged: true, etag };
+        return { status: 200, ...result, data, etag };
+      } catch (err) {
+        await recordSystemError('api', `${spec.action} ${spec.tableName} : ${err instanceof Error ? err.message : String(err)}`, {
+          route: '/api/db',
+          status: 400,
+        });
+        return { status: 400, data: null, error: makeError('Erreur base de données') };
+      }
+    }),
+  );
+  return NextResponse.json({ results });
+}
+
 export async function POST(request: NextRequest) {
   const ctx = await getSessionContext(request.cookies.get(AUTH_COOKIE_NAME)?.value ?? null);
   if (!ctx) {
@@ -443,7 +501,9 @@ export async function POST(request: NextRequest) {
 
   let spec: QuerySpec;
   try {
-    spec = buildSpec(await request.json(), ctx);
+    const body = await request.json();
+    if (body && typeof body === 'object' && 'batch' in body) return runBatch(body.batch, ctx, request);
+    spec = buildSpec(body, ctx);
     if (isCollector(ctx)) await restrictToCollector(spec, ctx);
     if (isPosAccount(ctx)) await restrictToPosAccount(spec, ctx);
     await assertOwnedReferences(spec, ctx);

@@ -7,7 +7,6 @@
 // il y a moins de 30 jours tant que la mise en place n'est pas terminée.
 // ============================================================
 import { useEffect, useRef, useState } from 'react';
-import { usePathname } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useAuthStore } from '@/lib/stores/authStore';
 import { useReadOnly } from '@/lib/stores/accessStore';
@@ -109,7 +108,56 @@ const NEW_ORGANIZATION_DAYS = 30;
 /** Événement : ouvrir le formulaire de l'étape sur l'écran affiché */
 export const GUIDE_OPEN_EVENT = 'optispace:guide-open';
 
-async function computeOnboarding(organizationId: string): Promise<OnboardingState> {
+export interface OnboardingCounts {
+  spaces: number;
+  pos: number;
+  tickets: number;
+  allocations: number;
+  collections: number;
+  collectors: number;
+}
+
+/** Données brutes du guide (renvoyées par /api/onboarding et /api/auth/bootstrap). */
+export interface OnboardingSnapshot {
+  createdAt: string | null;
+  counts: OnboardingCounts;
+}
+
+interface ComputedOnboarding {
+  state: OnboardingState;
+  /** Espace créé il y a moins de 30 jours (sinon le guide ne reviendra plus) */
+  isNew: boolean;
+}
+
+function buildOnboarding({ createdAt, counts }: OnboardingSnapshot): ComputedOnboarding {
+  const done: Record<OnboardingStepId, boolean> = {
+    space: counts.spaces > 0,
+    pos: counts.pos > 0,
+    tickets: counts.tickets > 0,
+    allocation: counts.allocations > 0,
+    collection: counts.collections > 0,
+    team: counts.collectors > 0,
+  };
+  const steps = ONBOARDING_STEPS.map((s) => ({ ...s, done: done[s.id] }));
+  const required = steps.filter((s) => !s.optional);
+  const doneCount = required.filter((s) => s.done).length;
+  const allDone = doneCount === required.length;
+  const isNew = !!createdAt && Date.now() - new Date(createdAt).getTime() < NEW_ORGANIZATION_DAYS * 24 * 3600 * 1000;
+  return {
+    isNew,
+    state: {
+      active: isNew && !allDone,
+      steps,
+      doneCount,
+      total: required.length,
+      current: required.find((s) => !s.done) ?? null,
+      allDone,
+    },
+  };
+}
+
+/** Hors ligne (ou serveur indisponible) : calcul sur la copie locale, comme avant. */
+async function snapshotFromTables(organizationId: string): Promise<OnboardingSnapshot> {
   const supabase = createClient();
   const count = async (table: string, filter?: [string, string]) => {
     let q = supabase.from(table).select('id', { count: 'exact', head: true });
@@ -126,68 +174,114 @@ async function computeOnboarding(organizationId: string): Promise<OnboardingStat
     count('collections'),
     count('profiles', ['role', 'collecteur']),
   ]);
-  const done: Record<OnboardingStepId, boolean> = {
-    space: spaces > 0,
-    pos: pos > 0,
-    tickets: tickets > 0,
-    allocation: allocations > 0,
-    collection: collections > 0,
-    team: collectors > 0,
-  };
-  const steps = ONBOARDING_STEPS.map((s) => ({ ...s, done: done[s.id] }));
-  const required = steps.filter((s) => !s.optional);
-  const doneCount = required.filter((s) => s.done).length;
-  const allDone = doneCount === required.length;
-  const createdAt = (org.data as { created_at?: string } | null)?.created_at;
-  const isNew = !!createdAt && Date.now() - new Date(createdAt).getTime() < NEW_ORGANIZATION_DAYS * 24 * 3600 * 1000;
   return {
-    active: isNew && !allDone,
-    steps,
-    doneCount,
-    total: required.length,
-    current: required.find((s) => !s.done) ?? null,
-    allDone,
+    createdAt: (org.data as { created_at?: string } | null)?.created_at ?? null,
+    counts: { spaces, pos, tickets, allocations, collections, collectors },
   };
 }
 
-let cache: { userId: string; state: OnboardingState } | null = null;
+/** En ligne : un seul appel au serveur (avant : 7 lectures). */
+async function fetchSnapshot(organizationId: string): Promise<OnboardingSnapshot> {
+  try {
+    if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+      const res = await fetch('/api/onboarding', { credentials: 'include', cache: 'no-store' });
+      if (res.ok) {
+        const json = (await res.json()) as { onboarding?: OnboardingSnapshot | null };
+        if (json.onboarding) return json.onboarding;
+      }
+    }
+  } catch {
+    // réseau indisponible : copie locale
+  }
+  return snapshotFromTables(organizationId);
+}
+
+// ── Progression partagée ───────────────────────────────────────────────────
+// Une seule copie pour tous les composants du guide (bandeau, projecteur, carte du tableau de
+// bord) : avant, chacun refaisait le calcul à chaque écran et à chaque retour sur l'onglet.
+
+let cache: { userId: string; organizationId: string; computed: ComputedOnboarding } | null = null;
+let inflight: Promise<void> | null = null;
+let lastLoadAt = 0;
+let target: { userId: string; organizationId: string } | null = null;
+const subscribers = new Set<() => void>();
+/** Retour sur l'onglet : au plus un recalcul par minute */
+const FOCUS_THROTTLE_MS = 60_000;
+
+function notify() {
+  for (const fn of subscribers) fn();
+}
+
+function loadShared({ force = false }: { force?: boolean } = {}): void {
+  const t = target;
+  if (!t) return;
+  const same = cache?.userId === t.userId && cache.organizationId === t.organizationId;
+  // Espace de plus de 30 jours : le guide ne reviendra plus, inutile de recompter
+  if (same && cache && !cache.computed.isNew) return;
+  if (!force && same && Date.now() - lastLoadAt < FOCUS_THROTTLE_MS) return;
+  if (inflight) return;
+  lastLoadAt = Date.now();
+  inflight = fetchSnapshot(t.organizationId)
+    .then((snap) => {
+      if (target?.userId !== t.userId) return;
+      cache = { ...t, computed: buildOnboarding(snap) };
+      notify();
+    })
+    .catch(() => {})
+    .finally(() => {
+      inflight = null;
+    });
+}
+
+const onDataChanged = () => loadShared({ force: true });
+const onFocus = () => loadShared();
+
+/** Progression reçue à l'ouverture (/api/auth/bootstrap) : pas de calcul supplémentaire. */
+export function primeOnboarding(userId: string, organizationId: string, snapshot: OnboardingSnapshot | null | undefined): void {
+  if (!snapshot) return;
+  cache = { userId, organizationId, computed: buildOnboarding(snapshot) };
+  lastLoadAt = Date.now();
+  notify();
+}
 
 /**
  * Progression du guide pour l'administrateur connecté (null : pas de guide pour ce compte ou
- * chargement). Recalculée à chaque changement d'écran et après chaque modification.
+ * chargement). Recalculée après chaque modification et au retour sur l'onglet.
  */
 export function useOnboarding(): OnboardingState | null {
   const user = useAuthStore((s) => s.user);
-  const pathname = usePathname();
   // Abonnement expiré : consultation seule, pas de guide (il invite à créer des données)
   const readOnly = useReadOnly();
   const eligible = !!user && user.role === 'administrateur' && !!user.organization_id && !readOnly;
-  const [state, setState] = useState<OnboardingState | null>(eligible && cache?.userId === user?.id ? cache.state : null);
+  const read = (): OnboardingState | null =>
+    eligible && cache && cache.userId === user?.id && cache.organizationId === user?.organization_id ? cache.computed.state : null;
+  const [state, setState] = useState<OnboardingState | null>(read);
 
   useEffect(() => {
-    if (!eligible || !user?.organization_id) return;
-    let cancelled = false;
+    if (!eligible || !user?.id || !user.organization_id) return;
+    target = { userId: user.id, organizationId: user.organization_id };
     const userId = user.id;
     const organizationId = user.organization_id;
-    const load = () =>
-      computeOnboarding(organizationId)
-        .then((s) => {
-          cache = { userId, state: s };
-          if (!cancelled) setState(s);
-        })
-        .catch(() => {});
-    void load();
-    // Après une création (en ligne ou hors ligne) : progression recalculée
-    window.addEventListener(OFFLINE_EVENTS.replicaUpdated, load);
-    window.addEventListener(OFFLINE_EVENTS.dataChanged, load);
-    window.addEventListener('focus', load);
+    const update = () =>
+      setState(cache?.userId === userId && cache.organizationId === organizationId ? cache.computed.state : null);
+    subscribers.add(update);
+    if (subscribers.size === 1) {
+      // Après une création (en ligne ou hors ligne) : progression recalculée
+      window.addEventListener(OFFLINE_EVENTS.replicaUpdated, onDataChanged);
+      window.addEventListener(OFFLINE_EVENTS.dataChanged, onDataChanged);
+      window.addEventListener('focus', onFocus);
+    }
+    update();
+    loadShared();
     return () => {
-      cancelled = true;
-      window.removeEventListener(OFFLINE_EVENTS.replicaUpdated, load);
-      window.removeEventListener(OFFLINE_EVENTS.dataChanged, load);
-      window.removeEventListener('focus', load);
+      subscribers.delete(update);
+      if (subscribers.size === 0) {
+        window.removeEventListener(OFFLINE_EVENTS.replicaUpdated, onDataChanged);
+        window.removeEventListener(OFFLINE_EVENTS.dataChanged, onDataChanged);
+        window.removeEventListener('focus', onFocus);
+      }
     };
-  }, [eligible, user?.id, user?.organization_id, pathname]);
+  }, [eligible, user?.id, user?.organization_id]);
 
   return eligible ? state : null;
 }

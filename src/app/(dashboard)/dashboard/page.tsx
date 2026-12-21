@@ -16,7 +16,7 @@ import {
   Receipt,
   Store,
 } from 'lucide-react';
-import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis } from 'recharts';
+import dynamic from 'next/dynamic';
 import { Card } from '@/components/ui/Card';
 import { AddButton } from '@/components/ui/AddButton';
 import { StatTile } from '@/components/ui/StatTile';
@@ -29,6 +29,12 @@ import type { ClientDashboard, DashboardPeriod } from '@/lib/client-dashboard';
 import { CollectorDashboard } from '@/components/collector/CollectorDashboard';
 import { PosAccountDashboard } from '@/components/pos-account/PosAccountDashboard';
 import { OnboardingCard } from '@/components/onboarding/OnboardingGuide';
+
+// Graphique (recharts) chargé seulement quand il s'affiche : il n'est plus dans le premier chargement
+const PosSalesChart = dynamic(() => import('@/components/dashboard/PosSalesChart').then((m) => m.PosSalesChart), {
+  ssr: false,
+  loading: () => <div className="h-full w-full animate-pulse rounded-xl bg-default/40" />,
+});
 
 const PERIODS: { value: DashboardPeriod; label: string; eyebrow: string }[] = [
   { value: 'all', label: 'Tout', eyebrow: 'Depuis le début' },
@@ -84,28 +90,6 @@ function Evolution({ current, previous, period }: { current: number; previous: n
       <Icon className="w-3.5 h-3.5" /> {pct > 0 ? '+' : ''}
       {pct} % <span className="font-normal text-muted">vs {PREVIOUS_LABEL[period]}</span>
     </p>
-  );
-}
-
-function PosTooltip({ active, payload }: { active?: boolean; payload?: { payload: ClientDashboard['by_pos'][number] }[] }) {
-  if (!active || !payload?.length) return null;
-  const p = payload[0].payload;
-  return (
-    <div className="space-y-1 rounded-xl bg-overlay text-overlay-foreground shadow-overlay px-3 py-2 text-xs min-w-40">
-      <p className="font-semibold text-foreground">{p.name}</p>
-      <p className="flex justify-between gap-3 text-muted">
-        Ventes <span className="font-semibold tabular-nums text-foreground">{money(p.revenue)}</span>
-      </p>
-      <p className="flex justify-between gap-3 text-muted">
-        Encaissé <span className="font-semibold tabular-nums text-foreground">{money(p.collected)}</span>
-      </p>
-      <p className="flex justify-between gap-3 text-muted">
-        Écart{' '}
-        <span className={cn('font-semibold tabular-nums', p.gap < 0 ? 'text-danger' : 'text-success-soft-foreground')}>
-          {money(p.gap)}
-        </span>
-      </p>
-    </div>
   );
 }
 
@@ -260,34 +244,7 @@ function AdminDashboard() {
           ) : (
             <>
               <div className="h-56">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={data.by_pos} margin={{ top: 8, right: 4, left: 4, bottom: 0 }} barCategoryGap="14%">
-                    <defs>
-                      <linearGradient id="pos-ok" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#6cc06c" />
-                        <stop offset="100%" stopColor="#2f8a3f" />
-                      </linearGradient>
-                      <linearGradient id="pos-gap" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#e05a5a" />
-                        <stop offset="100%" stopColor="#c23a3a" />
-                      </linearGradient>
-                    </defs>
-                    <XAxis
-                      dataKey="name"
-                      axisLine={false}
-                      tickLine={false}
-                      interval={0}
-                      tick={{ fontSize: 11, fill: '#64748b' }}
-                      tickFormatter={(v: string) => (v.length > 11 ? `${v.slice(0, 10)}…` : v)}
-                    />
-                    <Tooltip cursor={{ fill: 'rgba(100,116,139,0.08)' }} content={<PosTooltip />} />
-                    <Bar dataKey="revenue" radius={[6, 6, 0, 0]} maxBarSize={72}>
-                      {data.by_pos.map((p) => (
-                        <Cell key={p.pos_id} fill={p.gap < 0 ? 'url(#pos-gap)' : 'url(#pos-ok)'} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
+                <PosSalesChart data={data.by_pos} />
               </div>
               <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
                 <span className="inline-flex items-center gap-1.5">

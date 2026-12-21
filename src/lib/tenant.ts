@@ -9,7 +9,6 @@ import { READ_ONLY_MESSAGE } from '@/lib/read-only';
 
 export { READ_ONLY_MESSAGE };
 import { getUserFromToken, AUTH_COOKIE_NAME } from '@/lib/neon/auth';
-import { getPlatformUser } from '@/lib/neon/server';
 
 export interface SessionContext {
   userId: string;
@@ -52,7 +51,7 @@ export async function getSessionContext(token?: string | null): Promise<SessionC
   const user = await getUserFromToken(value);
   if (!user) return null;
 
-  const platformUser = await getPlatformUser(user.id);
+  // Super admin lu dans la même requête que le compte (avant : une 2e lecture en série à chaque appel)
   return {
     userId: user.id,
     role: user.role,
@@ -66,7 +65,7 @@ export async function getSessionContext(token?: string | null): Promise<SessionC
       : user.licence_expired
         ? 'licence_expired'
         : null,
-    isPlatformAdmin: !!platformUser?.is_active && platformUser.role === 'super_admin',
+    isPlatformAdmin: user.is_platform_admin === true,
     posId: user.role === POS_ACCOUNT_ROLE ? user.pos_id ?? null : null,
   };
 }
