@@ -83,9 +83,54 @@ const emptySpec = (tableName: string): QuerySpec => ({
 
 let refreshing: Promise<boolean> | null = null;
 
+type Fetched = { table: string; rows: Row[]; etag: string | null } | { table: string; unchanged: true } | null;
+
+/** Ancienne méthode, une table par appel (serveur qui ne connaît pas encore l'appel groupé). */
+async function fetchTablesOneByOne(tables: readonly string[]): Promise<Fetched[]> {
+  return Promise.all(
+    tables.map(async (table) => {
+      const res = await fetch('/api/db', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(emptySpec(table)),
+      });
+      if (res.status === 401) throw new Error('session');
+      if (!res.ok) return null; // table non autorisée pour ce rôle : ignorée
+      const json = await res.json();
+      return { table, rows: (Array.isArray(json.data) ? json.data : []) as Row[], etag: null };
+    })
+  );
+}
+
 /**
- * Télécharge toutes les tables de l'espace, puis réapplique les modifications encore en
- * attente d'envoi (pour qu'elles restent visibles). Renvoie false si le réseau manque.
+ * Toutes les tables en un seul appel. Les tables qui n'ont pas changé depuis la dernière copie
+ * (même empreinte) ne sont pas renvoyées par le serveur. null : appel groupé indisponible.
+ */
+async function fetchTablesBatch(tables: readonly string[], useEtags: boolean): Promise<Fetched[] | null> {
+  const etags = await Promise.all(tables.map(async (t) => (useEtags ? (await tableGet(t))?.etag ?? null : null)));
+  const res = await fetch('/api/db', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ batch: tables.map((t, i) => ({ spec: { ...emptySpec(t), order: [{ column: 'id', ascending: true }] }, etag: etags[i] })) }),
+  });
+  if (res.status === 401) throw new Error('session');
+  if (!res.ok) return null;
+  const json = await res.json();
+  if (!Array.isArray(json?.results) || json.results.length !== tables.length) return null;
+  return tables.map((table, i) => {
+    const r = json.results[i];
+    if (!r || r.status !== 200) return null; // table non autorisée pour ce rôle : ignorée
+    if (r.unchanged) return { table, unchanged: true as const };
+    return { table, rows: (Array.isArray(r.data) ? r.data : []) as Row[], etag: typeof r.etag === 'string' ? r.etag : null };
+  });
+}
+
+/**
+ * Met à jour la copie des tables de l'espace (un seul appel ; seules les tables modifiées sont
+ * téléchargées), puis réapplique les modifications encore en attente d'envoi (pour qu'elles
+ * restent visibles). Renvoie false si le réseau manque.
  */
 export function refreshReplica(): Promise<boolean> {
   if (refreshing) return refreshing;
@@ -93,27 +138,24 @@ export function refreshReplica(): Promise<boolean> {
     try {
       const role = cachedSessionUser<{ role?: string }>()?.role;
       const tables = REPLICA_TABLES.filter((t) => role !== 'point_de_vente' || !POS_ACCOUNT_SKIPPED_TABLES.has(t));
-      const results = await Promise.all(
-        tables.map(async (table) => {
-          const res = await fetch('/api/db', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify(emptySpec(table)),
-          });
-          if (res.status === 401) throw new Error('session');
-          if (!res.ok) return null; // table non autorisée pour ce rôle : ignorée
-          const json = await res.json();
-          return { table, rows: (Array.isArray(json.data) ? json.data : []) as Row[] };
-        })
-      );
+      const pending = await queueAll();
+      // Modifications en attente : copie complète, pour repartir des données exactes du serveur
+      const results = (await fetchTablesBatch(tables, pending.length === 0)) ?? (await fetchTablesOneByOne(tables));
       const at = Date.now();
-      for (const r of results) if (r) await tablePut(r.table, r.rows, at);
-      // Modifications pas encore envoyées : toujours visibles sur l'appareil
-      for (const item of await queueAll()) await applyLocal(item.spec as unknown as QuerySpec, { silent: true });
+      let changed = false;
+      for (const r of results) {
+        if (!r || 'unchanged' in r) continue;
+        await tablePut(r.table, r.rows, at, r.etag);
+        changed = true;
+      }
+      // Modifications pas encore envoyées, y compris celles ajoutées pendant le téléchargement :
+      // toujours visibles sur l'appareil (file relue après le téléchargement)
+      const stillPending = await queueAll();
+      for (const item of stillPending) await applyLocal(item.spec as unknown as QuerySpec, { silent: true });
       localStorage.setItem(REPLICA_AT_KEY, String(at));
       localStorage.setItem('optispace:offline-last-sync', String(at));
-      window.dispatchEvent(new Event(OFFLINE_EVENTS.replicaUpdated));
+      // Rien n'a changé : les écrans (et le guide) n'ont pas à se recalculer
+      if (changed || stillPending.length > 0) window.dispatchEvent(new Event(OFFLINE_EVENTS.replicaUpdated));
       return true;
     } catch {
       return false;
@@ -371,7 +413,8 @@ export async function applyLocal(spec: QuerySpec, { silent = false } = {}): Prom
     rows.splice(0, rows.length, ...rows.filter((r) => !gone.has(r)));
   }
 
-  await tablePut(table, rows, entry?.at);
+  // Copie modifiée sur l'appareil : elle ne correspond plus à l'empreinte du serveur
+  await tablePut(table, rows, entry?.at, null);
   if (!silent) window.dispatchEvent(new Event(OFFLINE_EVENTS.replicaUpdated));
   return touched;
 }

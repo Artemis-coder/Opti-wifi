@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import posthog from 'posthog-js';
+import { withPosthog } from '@/lib/analytics/posthog-loader';
 import { useAuthStore } from '@/lib/stores/authStore';
 
 /**
@@ -18,14 +18,16 @@ export function AnalyticsIdentity() {
     if (user?.id) {
       if (identified.current === user.id) return;
       const domain = (user.email || '').split('@')[1] || '';
-      posthog.identify(user.id, {
+      const id = user.id;
+      const props = {
         role: user.role,
         organization_id: user.organization_id ?? null,
         is_test_account: /(\.test|\.example|\.invalid|\.localhost)$/i.test(domain) || /^example\.(com|org|net)$/i.test(domain),
-      });
+      };
+      withPosthog((posthog) => posthog.identify(id, props));
       identified.current = user.id;
     } else if (identified.current) {
-      posthog.reset();
+      withPosthog((posthog) => posthog.reset());
       identified.current = null;
     }
   }, [user]);

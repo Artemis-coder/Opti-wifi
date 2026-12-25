@@ -12,12 +12,23 @@ import { AccountNotices } from '@/components/layout/AccountNotices';
 import { PushPrompt } from '@/components/notifications/PushPrompt';
 import { AmountsPrivacyBoundary } from '@/components/privacy/AmountsPrivacy';
 import { PendingWhatsappButton } from '@/components/layout/PendingWhatsappButton';
-import { OnboardingBanner, OnboardingLayer } from '@/components/onboarding/OnboardingGuide';
+import dynamic from 'next/dynamic';
+import { primeOnboarding, type OnboardingSnapshot } from '@/lib/onboarding';
 import { ReadOnlyBanner, ReadOnlyPage } from '@/components/layout/ReadOnlyBanner';
 import { useAccessStore } from '@/lib/stores/accessStore';
 import { ConfidentialityGuard } from '@/components/security/ConfidentialityGuard';
 import { READ_ONLY_BLOCKED_PATHS } from '@/lib/read-only';
 import { confirmLogout } from '@/components/ui/ConfirmDialog';
+
+// Guide de démarrage : module chargé à part (il ne concerne que les nouveaux espaces)
+const OnboardingBanner = dynamic(() => import('@/components/onboarding/OnboardingGuide').then((m) => m.OnboardingBanner), {
+  ssr: false,
+  loading: () => null,
+});
+const OnboardingLayer = dynamic(() => import('@/components/onboarding/OnboardingGuide').then((m) => m.OnboardingLayer), {
+  ssr: false,
+  loading: () => null,
+});
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -45,6 +56,56 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       }
     }, 4000);
 
+        /** Ouverture en un seul appel (session, profil, licence, guide). null : réseau ou serveur indisponible. */
+        async function initFromBootstrap(): Promise<boolean> {
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+          const boot = await fetch('/api/auth/bootstrap', { credentials: 'include', cache: 'no-store' })
+            .then((res) => (res.ok ? res.json() : null))
+            .catch(() => null) as {
+              user: (Profile & { licence_expired?: boolean }) | null;
+              profile: (Profile & { organization?: { id: string; name: string; status: string } | null }) | null;
+              onboarding?: OnboardingSnapshot | null;
+            } | null;
+          if (!boot || !isMounted) return false;
+
+          // Session vérifiée en ligne : mémorisée pour rester connecté hors ligne (comme getUser)
+          void import('@/lib/offline/store').then((o) => o.rememberSessionUser(boot.user || null));
+
+          let currentUser = user;
+          if (!currentUser) {
+            if (!boot.user) {
+              if (!isLoading) {
+                setCheckingOrg(false);
+                setCheckingSub(false);
+                router.push('/login');
+              }
+              return true;
+            }
+            currentUser = boot.user as unknown as Profile;
+            setUser(currentUser);
+          }
+
+          const refreshedProfile = boot.profile;
+          if (refreshedProfile) {
+            if (refreshedProfile.role !== currentUser.role) {
+              setUser(refreshedProfile);
+            }
+            if (refreshedProfile.organization) {
+              const org = refreshedProfile.organization;
+              setOrgStatus(org.status);
+              setOrgName(org.name);
+              const expired = boot.user?.licence_expired === true;
+              setLicenceExpired(expired);
+              if (boot.user) setReadOnly(currentUser.id, expired);
+              if (refreshedProfile.organization_id) {
+                primeOnboarding(currentUser.id, refreshedProfile.organization_id, boot.onboarding);
+              }
+            }
+          }
+          return true;
+        }
+
+        /** Ancien chemin, gardé pour le mode hors ligne : il lit la copie locale. */
         async function initUserAndProfile() {
           try {
             let currentUser = user;
@@ -105,7 +166,19 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           }
         }
 
-    initUserAndProfile();
+    (async () => {
+      try {
+        if (await initFromBootstrap()) return;
+      } catch (err) {
+        console.warn('Could not load workspace:', err);
+      }
+      if (isMounted) await initUserAndProfile();
+    })().finally(() => {
+      if (isMounted) {
+        setCheckingOrg(false);
+        setCheckingSub(false);
+      }
+    });
 
     return () => {
       isMounted = false;

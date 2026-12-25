@@ -1,7 +1,12 @@
 'use client';
 
 import { useEffect } from 'react';
-import { notifyError } from '@/lib/telegram';
+import type { notifyError as NotifyError } from '@/lib/telegram';
+
+// Module d'envoi chargé seulement quand une erreur survient (il n'est plus dans le premier chargement)
+function notifyError(data: Parameters<typeof NotifyError>[0]) {
+  void import('@/lib/telegram').then((m) => m.notifyError(data)).catch(() => {});
+}
 
 declare global {
   interface Window {

@@ -27,6 +27,8 @@ export interface NeonUser {
   organization_status?: string | null;
   /** L'organisation a déjà eu une licence mais aucune n'est active et en cours : accès aux données coupé. */
   licence_expired?: boolean;
+  /** Super admin actif de la plateforme (lu dans la même requête que le compte). */
+  is_platform_admin?: boolean;
   email_confirmed: boolean;
   user_metadata?: Record<string, any> | null;
   app_metadata?: Record<string, any> | null;
@@ -169,7 +171,11 @@ export async function getUserById(id: string): Promise<NeonUser | null> {
                    AND s.status IN ('active', 'trialing')
                    AND (s.end_date IS NULL OR s.end_date > NOW())
               )
-            END AS licence_expired
+            END AS licence_expired,
+            EXISTS (
+              SELECT 1 FROM platform_users pu
+               WHERE pu.auth_user_id = u.id AND pu.is_active = true AND pu.role = 'super_admin'
+            ) AS is_platform_admin
      FROM users u
      LEFT JOIN profiles p ON p.id = u.id
      LEFT JOIN organizations o ON o.id = p.organization_id
@@ -195,6 +201,7 @@ export async function getUserById(id: string): Promise<NeonUser | null> {
     organization_id: row.organization_id,
     organization_status: row.organization_status ?? null,
     licence_expired: row.licence_expired === true,
+    is_platform_admin: row.is_platform_admin === true,
     email_confirmed: row.email_confirmed,
     user_metadata: row.user_metadata,
     app_metadata: row.app_metadata,
