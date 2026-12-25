@@ -148,12 +148,14 @@ export function refreshReplica(): Promise<boolean> {
         await tablePut(r.table, r.rows, at, r.etag);
         changed = true;
       }
-      // Modifications pas encore envoyées : toujours visibles sur l'appareil
-      for (const item of pending) await applyLocal(item.spec as unknown as QuerySpec, { silent: true });
+      // Modifications pas encore envoyées, y compris celles ajoutées pendant le téléchargement :
+      // toujours visibles sur l'appareil (file relue après le téléchargement)
+      const stillPending = await queueAll();
+      for (const item of stillPending) await applyLocal(item.spec as unknown as QuerySpec, { silent: true });
       localStorage.setItem(REPLICA_AT_KEY, String(at));
       localStorage.setItem('optispace:offline-last-sync', String(at));
       // Rien n'a changé : les écrans (et le guide) n'ont pas à se recalculer
-      if (changed || pending.length > 0) window.dispatchEvent(new Event(OFFLINE_EVENTS.replicaUpdated));
+      if (changed || stillPending.length > 0) window.dispatchEvent(new Event(OFFLINE_EVENTS.replicaUpdated));
       return true;
     } catch {
       return false;

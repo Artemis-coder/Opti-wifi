@@ -26,6 +26,7 @@ Aucune migration, aucune variable d'environnement.
 ### Copie hors ligne plus légère
 - Toutes les tables en un seul appel groupé (`/api/db`, lectures seules) ; les tables inchangées ne sont plus renvoyées.
 - Première copie 6 s après l'ouverture, sans appel de session en plus ; écrans hors ligne gardés au plus toutes les 12 h.
+- Les modifications faites hors ligne pendant une mise à jour de la copie restent visibles (file d'attente relue après le téléchargement, point relevé par la revue Vercel Agent de la PR #111).
 
 ### Page plus légère
 - Le graphique du tableau de bord, le guide, PostHog et l'envoi d'erreurs se chargent à part, plus dans le premier chargement.
