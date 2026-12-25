@@ -1,9 +1,9 @@
 # OptiSpace v1.28.0 — Ouverture plus rapide de l'application
 
-**Date :** décembre 2026 (à confirmer à la mise en production)
+**Date :** 25 décembre 2026
 **Production :** https://www.optiwifi.site
 **Depuis :** v1.27.0 (03/12/2026)
-**PR de mise en production :** à compléter
+**PR de mise en production :** #111
 
 Aucune migration, aucune variable d'environnement.
 
