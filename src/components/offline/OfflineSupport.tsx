@@ -62,8 +62,12 @@ export function OfflineSupport() {
     }, 6000);
     window.addEventListener('online', syncReplica);
 
+    // Service worker posé dès la page chargée : la page de secours « Oups ! » est gardée même après une visite courte
+    const register = () => void navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
+
     const warmup = async () => {
-      await navigator.serviceWorker.register('/sw.js', { scope: '/' });
       await navigator.serviceWorker.ready;
       // Écrans gardés sur l'appareil au plus une fois toutes les 12 h (avant : à chaque ouverture de l'app)
       const last = Number(localStorage.getItem(WARMUP_KEY) || 0);
@@ -80,6 +84,7 @@ export function OfflineSupport() {
     const timer = setTimeout(() => void warmup().catch(() => {}), 10000);
     return () => {
       cancelled = true;
+      window.removeEventListener('load', register);
       clearTimeout(timer);
       clearTimeout(firstReplica);
       if (idleHandle !== null && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleHandle);

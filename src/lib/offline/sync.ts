@@ -5,6 +5,8 @@ import { cachedSessionUser, isNetworkError, OFFLINE_EVENTS, queueAll, queueRemov
 import { refreshReplica } from './replica';
 
 let running = false;
+/** Envoi en cours : ne pas recharger la page au milieu. */
+export const isSyncing = () => running;
 
 // Libellés singulier / pluriel ; null : non compté (lignes d'une collecte)
 const LABELS: Record<string, [string, string] | null> = {

@@ -19,6 +19,8 @@ import { useAccessStore } from '@/lib/stores/accessStore';
 import { ConfidentialityGuard } from '@/components/security/ConfidentialityGuard';
 import { READ_ONLY_BLOCKED_PATHS } from '@/lib/read-only';
 import { confirmLogout } from '@/components/ui/ConfirmDialog';
+import { DataGuard } from '@hors-connexion/components/data-guard';
+import { OpeningOutage } from '@hors-connexion/components/opening-outage';
 
 // Guide de démarrage : module chargé à part (il ne concerne que les nouveaux espaces)
 const OnboardingBanner = dynamic(() => import('@/components/onboarding/OnboardingGuide').then((m) => m.OnboardingBanner), {
@@ -44,10 +46,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [checkingSub, setCheckingSub] = useState(true);
   // Licence expirée : calculée côté serveur (même règle que le blocage des données)
   const [licenceExpired, setLicenceExpired] = useState(false);
+  // OptiSpace en panne à l'ouverture (la session n'a pas pu être vérifiée) : écran « Oups ! », pas la connexion
+  const [serverDown, setServerDown] = useState(false);
   const [renewState, setRenewState] = useState<'idle' | 'pending'>('idle');
 
   useEffect(() => {
     let isMounted = true;
+    let failing = false;
 
     // Safety timeout: never stay in loading state longer than 4 seconds
     const safetyTimer = setTimeout(() => {
@@ -60,7 +65,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         async function initFromBootstrap(): Promise<boolean> {
           if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
           const boot = await fetch('/api/auth/bootstrap', { credentials: 'include', cache: 'no-store' })
-            .then((res) => (res.ok ? res.json() : null))
+            .then((res) => {
+              failing = res.status >= 500;
+              return res.ok ? res.json() : null;
+            })
             .catch(() => null) as {
               user: (Profile & { licence_expired?: boolean }) | null;
               profile: (Profile & { organization?: { id: string; name: string; status: string } | null }) | null;
@@ -117,7 +125,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 currentUser = data.user as unknown as Profile;
                 setUser(currentUser);
               } else if (!isLoading) {
-                if (isMounted) {
+                if (isMounted && failing) setServerDown(true);
+                else if (isMounted) {
                   setCheckingOrg(false);
                   setCheckingSub(false);
                   router.push('/login');
@@ -134,6 +143,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               .eq('id', currentUser.id)
               .single();
 
+            // Ni la session ni le profil : aucune donnée à montrer
+            if (isMounted && failing && !refreshedProfile) setServerDown(true);
             if (isMounted && refreshedProfile) {
               if (refreshedProfile.role !== currentUser.role) {
                 setUser(refreshedProfile);
@@ -205,6 +216,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     useAuthStore.getState().logout();
     router.push('/login');
   };
+
+  if (serverDown) return <OpeningOutage />;
 
   // Attendre la vérification (organisation + licence) avant d'afficher l'espace :
   // sinon le tableau de bord apparaîtrait brièvement pour un compte expiré ou suspendu.
@@ -317,7 +330,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           {!isSubscriptionExpired && <OnboardingBanner />}
           <AmountsPrivacyBoundary>
             {/* Consultation seule : les pages de saisie sont remplacées par une explication */}
-            {isSubscriptionExpired && READ_ONLY_BLOCKED_PATHS.some((re) => re.test(pathname)) ? <ReadOnlyPage /> : children}
+            {isSubscriptionExpired && READ_ONLY_BLOCKED_PATHS.some((re) => re.test(pathname)) ? <ReadOnlyPage /> : <DataGuard>{children}</DataGuard>}
           </AmountsPrivacyBoundary>
         </main>
 

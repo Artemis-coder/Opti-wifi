@@ -7,6 +7,7 @@ import { Eye, EyeOff, Check, X, KeyRound } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { confirmLogout } from '@/components/ui/ConfirmDialog';
+import { send } from '@hors-connexion/send';
 
 const RULES = [
   { label: 'Au moins 8 caractères', test: (p: string) => p.length >= 8 },
@@ -40,7 +41,7 @@ export default function ChangePasswordPage() {
     }
     setLoading(true);
     try {
-      const res = await fetch('/api/auth/change-password', {
+      const res = await send('/api/auth/change-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ newPassword, confirmPassword }),
@@ -57,8 +58,8 @@ export default function ChangePasswordPage() {
       }
       router.refresh();
       router.replace(data.redirect || '/');
-    } catch {
-      setError('Erreur réseau. Réessayez.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erreur réseau. Réessayez.');
       setLoading(false);
     }
   }

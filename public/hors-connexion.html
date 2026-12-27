@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr" data-outage="offline">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1b3f2b">
+<title>Oups ! · OptiSpace</title>
+<style>
+:root{--fond:#f5f5f5;--texte:#18181b;--discret:#63636c;--accent:#358554;--survol:#2b6b45;--lien:#2b6b45}
+@media (prefers-color-scheme:dark){:root{--fond:#060607;--texte:#fcfcfc;--discret:#b4b4bd;--accent:#358554;--survol:#2b6b45;--lien:#84c865;--oups-fond:#15251c;--oups-ombre:#0e1a13;--oups-corps:#eef6f1;--oups-trait:#4d8c67;--oups-eteint:#5d7f6b;--oups-borne:#3f9e63;--oups-encre:#c2e5cf}}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:40px 20px;background:var(--fond);color:var(--texte);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;text-align:center;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:384px;animation:up .35s cubic-bezier(.22,1,.36,1) backwards}
+.art{display:none;max-width:240px;margin:0 auto}
+[data-outage=offline] .offline,[data-outage=down] .down,[data-outage=page] .down,[data-outage=looking] .looking{display:block}
+.art svg{display:block;width:100%;height:auto}
+h1{margin-top:20px;font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.025em;text-wrap:balance;outline:0}
+h1 b{display:block;margin-bottom:4px;font-size:30px;font-weight:700}
+.why{margin-top:8px;font-size:15px;line-height:1.625;color:var(--discret);text-wrap:pretty}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:240px;height:48px;margin-top:24px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:500 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;transition:background .15s,transform .15s}
+@media (hover:hover){button:hover{background:var(--survol)}}
+button:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--lien);outline-offset:2px}
+button[aria-disabled=true]{cursor:wait}
+button svg{width:16px;height:16px}
+button[aria-disabled=true] svg{animation:turn 1s linear infinite}
+#home{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;padding:0 16px;border-radius:12px;color:var(--lien);font-size:14px;font-weight:500;text-decoration:none}
+#home[hidden]{display:none}
+#home:hover{text-decoration:underline}
+#again{min-height:20px;margin-top:8px;font-size:14px;line-height:20px}
+@media (max-height:480px){body{padding:16px 20px}main{max-width:480px}.art{max-width:112px}h1{margin-top:8px}h1 b{font-size:24px}.why{margin-top:4px}button{margin-top:12px}#home{margin-top:4px}#again{margin-top:4px}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="art offline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168" fill="none" aria-hidden="true"><ellipse cx="120" cy="96" rx="108" ry="68" fill="var(--oups-fond,#e0f2e7)"/><ellipse cx="124" cy="152" rx="88" ry="5.5" fill="var(--oups-ombre,#c2e5cf)"/><path d="M34 151C34 95 53 54 88 54s54 41 54 97a2 2 0 0 1-2 2H36a2 2 0 0 1-2-2Z" fill="var(--oups-corps,#fff)" stroke="var(--oups-trait,#9ed6b4)" stroke-width="3"/><g><path d="M70 54c-3-3-2-9 1-12 2-13 9-21 18-21s16 8 18 21c3 3 4 9 1 12-3 4-35 4-38 0Z" fill="#84c865"/><circle cx="87" cy="38" r="2" fill="#0f261a"/><circle cx="100" cy="37" r="2" fill="#0f261a"/><path d="M91 46c2-2 5-2 7 0" fill="none" stroke="#0f261a" stroke-width="2" stroke-linecap="round"/></g><path d="M43 84l-5-5M133 84l5-5" stroke="#3f9e63" stroke-width="6" stroke-linecap="round"/><path d="M82 87c4-3 8-3 12 0" stroke="#3f9e63" stroke-width="6"/><rect x="42" y="76" width="40" height="31" rx="14" fill="#235437" stroke="#3f9e63" stroke-width="6"/><rect x="94" y="76" width="40" height="31" rx="14" fill="#235437" stroke="#3f9e63" stroke-width="6"/><circle cx="68" cy="92" r="5" fill="#fff"/><circle cx="120" cy="92" r="5" fill="#fff"/><path d="M82 123c4-4 9-4 13 0" fill="none" stroke="#2b6b45" stroke-width="3.500" stroke-linecap="round"/><path d="M172 128V98M212 128V98" stroke="var(--oups-borne,#2b6b45)" stroke-width="5" stroke-linecap="round"/><rect x="158" y="124" width="68" height="28" rx="9" fill="var(--oups-borne,#2b6b45)"/><circle cx="172" cy="138" r="3" fill="#e5484d"/><path d="M184 138h28" stroke="#235437" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="var(--oups-eteint,#7ba78c)" stroke-width="5" stroke-linecap="round"><path d="M171 78a30 30 0 0 1 42 0"/><path d="M180 88a17.500 17.500 0 0 1 24 0"/></g><circle cx="192" cy="99" r="4.500" fill="var(--oups-eteint,#7ba78c)"/><circle cx="213" cy="75" r="12" fill="#e5484d" stroke="var(--oups-fond,#e0f2e7)" stroke-width="3"/><path d="M208.500 70.500l9 9M217.500 70.500l-9 9" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/></svg></div>
+<div class="art down"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168" fill="none" aria-hidden="true"><ellipse cx="120" cy="96" rx="108" ry="68" fill="var(--oups-fond,#e0f2e7)"/><ellipse cx="124" cy="152" rx="88" ry="5.5" fill="var(--oups-ombre,#c2e5cf)"/><path d="M34 151C34 95 53 54 88 54s54 41 54 97a2 2 0 0 1-2 2H36a2 2 0 0 1-2-2Z" fill="var(--oups-corps,#fff)" stroke="var(--oups-trait,#9ed6b4)" stroke-width="3"/><g><path d="M70 54c-3-3-2-9 1-12 2-13 9-21 18-21s16 8 18 21c3 3 4 9 1 12-3 4-35 4-38 0Z" fill="#84c865"/><path d="M80 38c2 2 4 2 6 0M92 38c2 2 4 2 6 0" fill="none" stroke="#0f261a" stroke-width="2" stroke-linecap="round"/></g><path d="M43 84l-5-5M133 84l5-5" stroke="#3f9e63" stroke-width="6" stroke-linecap="round"/><path d="M82 87c4-3 8-3 12 0" stroke="#3f9e63" stroke-width="6"/><rect x="42" y="76" width="40" height="31" rx="14" fill="#235437" stroke="#3f9e63" stroke-width="6"/><rect x="94" y="76" width="40" height="31" rx="14" fill="#235437" stroke="#3f9e63" stroke-width="6"/><path d="M54 91c4 5 12 5 16 0M106 91c4 5 12 5 16 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse cx="88" cy="122" rx="4" ry="4.500" fill="#2b6b45"/><path d="M172 128V98M212 128V98" stroke="var(--oups-borne,#2b6b45)" stroke-width="5" stroke-linecap="round"/><rect x="158" y="124" width="68" height="28" rx="9" fill="var(--oups-borne,#2b6b45)"/><circle cx="172" cy="138" r="3" fill="#84c865"/><circle cx="183" cy="138" r="3" fill="#84c865"/><path d="M195 138h18" stroke="#235437" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#3f9e63" stroke-width="5" stroke-linecap="round"><path d="M171 78a30 30 0 0 1 42 0"/><path d="M180 88a17.500 17.500 0 0 1 24 0"/></g><circle cx="192" cy="99" r="4.500" fill="#3f9e63"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M122 46h11l-11 12h11" stroke="var(--oups-encre,#1b3f2b)" stroke-width="4"/><path d="M139 27h9l-9 10h9" stroke="#3f9e63" stroke-width="3.500"/><path d="M154 12h7l-7 8h7" stroke="#84c865" stroke-width="3"/></g></svg></div>
+<div class="art looking"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 168" fill="none" aria-hidden="true"><ellipse cx="120" cy="96" rx="108" ry="68" fill="var(--oups-fond,#e0f2e7)"/><ellipse cx="124" cy="152" rx="88" ry="5.5" fill="var(--oups-ombre,#c2e5cf)"/><path d="M34 151C34 95 53 54 88 54s54 41 54 97a2 2 0 0 1-2 2H36a2 2 0 0 1-2-2Z" fill="var(--oups-corps,#fff)" stroke="var(--oups-trait,#9ed6b4)" stroke-width="3"/><g><path d="M70 54c-3-3-2-9 1-12 2-13 9-21 18-21s16 8 18 21c3 3 4 9 1 12-3 4-35 4-38 0Z" fill="#84c865"/><circle cx="83" cy="38" r="2" fill="#0f261a"/><circle cx="95" cy="38" r="2" fill="#0f261a"/></g><path d="M43 84l-5-5M133 84l5-5" stroke="#3f9e63" stroke-width="6" stroke-linecap="round"/><path d="M82 87c4-3 8-3 12 0" stroke="#3f9e63" stroke-width="6"/><rect x="42" y="76" width="40" height="31" rx="14" fill="#235437" stroke="#3f9e63" stroke-width="6"/><rect x="94" y="76" width="40" height="31" rx="14" fill="#235437" stroke="#3f9e63" stroke-width="6"/><circle cx="65" cy="92" r="5" fill="#fff"/><circle cx="117" cy="92" r="5" fill="#fff"/><path d="M83 121h10" stroke="#2b6b45" stroke-width="3.500" stroke-linecap="round"/><path d="M172 128V98M212 128V98" stroke="var(--oups-borne,#2b6b45)" stroke-width="5" stroke-linecap="round"/><rect x="158" y="124" width="68" height="28" rx="9" fill="var(--oups-borne,#2b6b45)"/><path d="M172 138h40" stroke="#235437" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="var(--oups-eteint,#7ba78c)" stroke-width="5" stroke-linecap="round"><path d="M171 78a30 30 0 0 1 42 0"/><path d="M180 88a17.500 17.500 0 0 1 24 0"/></g><circle cx="192" cy="99" r="4.500" fill="var(--oups-eteint,#7ba78c)"/></svg></div>
+<div aria-live="polite"><h1 tabindex="-1"><b>Oups !</b> <span id="title">Pas de connexion internet</span></h1><p class="why" id="why">Vérifiez votre Wi‑Fi ou vos données mobiles, puis réessayez.</p></div>
+<button type="button" id="retry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg><span>Réessayer</span></button>
+<div><a id="home" href="/dashboard" hidden>Revenir au tableau de bord</a></div>
+<p id="again" role="status"></p>
+</main>
+<script>
+(function(){
+var words={"offline":{"art":"offline","title":"Pas de connexion internet","text":"Vérifiez votre Wi‑Fi ou vos données mobiles, puis réessayez.","again":"Toujours pas de connexion."},"down":{"art":"down","title":"OptiSpace ne répond pas","text":"Votre connexion fonctionne : le problème vient d’OptiSpace. Réessayez dans un instant.","again":"OptiSpace ne répond toujours pas."},"page":{"art":"down","title":"Cette page ne s’ouvre pas","text":"Le problème vient d’OptiSpace, pas de votre connexion. Réessayez dans un instant.","again":"La page ne s’ouvre toujours pas. Réessayez dans quelques minutes."},"looking":{"title":"Cette page ne s’ouvre pas","text":"Nous cherchons d’où vient le problème…"}},root=document.documentElement,button=document.getElementById("retry"),label=button.querySelector("span"),again=document.getElementById("again"),home=document.getElementById("home");
+var running=false,loud=false,kept=false,here=location.pathname,first=root.dataset.outage;
+function read(k){try{return sessionStorage.getItem(k)||""}catch(e){return ""}}
+function write(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+// « Réessayer » a rechargé la page, et la revoici : le dire (même note que kept.ts)
+var tried=read("optispace:oups-essai").split(" "),failed=tried[1]===here&&Date.now()-Number(tried[0])<20000;
+// OptiSpace répond mais pas cette page : espacer les rechargements automatiques, puis laisser la personne décider
+var autos=read("optispace:oups-auto").split(" "),count=autos[1]===here&&Date.now()-Number(autos[0])<600000?Number(autos[2]):0;
+// tableau de bord gardé sur l'appareil : il s'ouvre sans réseau
+home.href=here.indexOf("/platform")===0?"/platform/dashboard":"/dashboard";
+if(first==="offline"&&here!==home.pathname&&window.caches)caches.open("optispace-pages-v1").then(function(c){return c.match(home.href)}).then(function(r){kept=!!r;links()}).catch(function(){});
+function links(){home.hidden=!(kept&&root.dataset.outage==="offline")}
+function ask(url,options,ms){
+  var c=new AbortController(),t=setTimeout(function(){c.abort()},ms);
+  options.signal=c.signal;options.cache="no-store";
+  return fetch(url,options).finally(function(){clearTimeout(t)});
+}
+// rend null si OptiSpace répond, sinon "offline" ou "down"
+function diagnose(){
+  return ask("/api/ping",{},6000).then(function(r){return r.status>=500?"down":null},function(){
+    if(navigator.onLine===false)return "offline";
+    return ask("https://vercel.com/favicon.ico",{mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer"},4000).then(function(){return "down"},function(){return "offline"});
+  });
+}
+function show(k){
+  root.dataset.outage=k;
+  document.getElementById("title").textContent=words[k].title;
+  document.getElementById("why").textContent=words[k].text;
+  if(failed&&!loud)again.textContent=words[k].again||"";
+  links();
+}
+function reopen(){
+  // ouverte directement par son adresse : il n'y a pas de page à relancer
+  if(here==="/hors-connexion.html")location.replace("/");else location.reload();
+}
+function waiting(on){button.setAttribute("aria-disabled",String(on));label.textContent=on?"Nouvel essai…":"Réessayer";if(on)again.textContent=""}
+// lookOnly : dit seulement d'où vient le problème
+function attempt(byHand,lookOnly){
+  if(byHand){loud=true;failed=true;waiting(true);write("optispace:oups-essai",Date.now()+" "+here)}
+  // un essai automatique est déjà parti : la personne attend son résultat
+  if(running)return;
+  running=true;
+  diagnose().then(function(d){
+    running=false;
+    if(!d&&(loud||(count<5&&!lookOnly))){
+      if(!loud)write("optispace:oups-auto",Date.now()+" "+here+" "+(count+1));
+      return reopen();
+    }
+    if(loud){loud=false;waiting(false)}
+    show(d||"page");
+  });
+}
+button.addEventListener("click",function(){if(button.getAttribute("aria-disabled")!=="true")attempt(true)});
+function quiet(){if(!document.hidden)attempt(false)}
+window.addEventListener("online",quiet);
+document.addEventListener("visibilitychange",quiet);
+(function watch(){setTimeout(function(){quiet();watch()},(root.dataset.outage==="down"?30000:8000)*(1+count))})();
+show(first==="down"?"down":navigator.onLine===false?"offline":"looking");
+// une coupure d'un instant : la page se rouvre aussitôt, une seule fois
+if(first!=="down")attempt(false,count>0);
+(failed?button:document.querySelector("h1")).focus({preventScroll:true});
+})();
+</script>
+</body>
+</html>

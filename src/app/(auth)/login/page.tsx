@@ -13,6 +13,7 @@ import { useAuthStore } from '@/lib/stores/authStore';
 import { UserRole } from '@/types/database';
 import { Eye, EyeOff } from 'lucide-react';
 import { TERMS_PATH } from '@/lib/terms';
+import { send } from '@hors-connexion/send';
 
 type Mode = 'login' | 'register' | 'recovery';
 
@@ -88,7 +89,7 @@ export default function LoginPage() {
     setSuccessMsg('');
 
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await send('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -180,7 +181,7 @@ export default function LoginPage() {
     setSuccessMsg('');
 
     try {
-      const res = await fetch('/api/auth/register', {
+      const res = await send('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, nom, orgName, country, phone, acceptTerms }),
@@ -203,7 +204,7 @@ export default function LoginPage() {
       
     } catch (err: unknown) {
       console.error('Registration error:', err);
-      setError('Erreur de connexion au serveur.');
+      setError(err instanceof Error ? err.message : 'Erreur de connexion au serveur.');
       setLoading(false);
     }
   };
@@ -263,7 +264,7 @@ export default function LoginPage() {
         )}
 
         {error && (
-          <div className="p-3 rounded-lg bg-red-50 text-red-700 text-xs border border-red-200 font-medium">
+          <div role="alert" className="p-3 rounded-lg bg-red-50 text-red-700 text-xs border border-red-200 font-medium">
             {error}
           </div>
         )}

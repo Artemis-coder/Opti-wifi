@@ -66,7 +66,8 @@ export function ConnectionStatus() {
   if (isOffline) {
     const at = dataAt ?? lastSyncAt();
     return (
-      <div role="status" className={`${chip} bg-danger text-danger-foreground`}>
+      // Écran « Oups ! » affiché : il dit déjà « pas de connexion », sauf s'il reste des saisies à envoyer
+      <div role="status" className={`${chip} bg-danger text-danger-foreground ${pendingCount === 0 ? '[body:has([data-outage])_&]:hidden' : ''}`}>
         <WifiOff className="w-4 h-4 shrink-0" />
         <span className="truncate">
           Hors ligne{at ? ` · données du ${time(at)}` : ''}
