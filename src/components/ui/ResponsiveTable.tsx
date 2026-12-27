@@ -17,7 +17,7 @@ export function ResponsiveTable({ children, className }: { children: React.React
     const label = () => {
       root.querySelectorAll('table').forEach((table) => {
         const headers = Array.from(table.querySelectorAll('thead th')).map((th) => th.textContent?.trim() || '');
-        table.querySelectorAll('tbody tr').forEach((tr) => {
+        table.querySelectorAll('tbody tr, tfoot tr').forEach((tr) => {
           let col = 0;
           Array.from(tr.children).forEach((cell) => {
             const td = cell as HTMLTableCellElement;

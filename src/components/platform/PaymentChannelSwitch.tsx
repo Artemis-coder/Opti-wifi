@@ -80,7 +80,7 @@ export function PaymentChannelSwitch({
 
   return (
     <div className="space-y-4">
-      <div role="tablist" aria-label="Type de paiement" className="grid grid-cols-2 gap-1 rounded-xl bg-default p-1">
+      <div role="tablist" aria-label="Type de paiement" className="grid grid-cols-1 gap-1 rounded-xl bg-default p-1 sm:grid-cols-2">
         {tabs.map((t) => {
           const selected = view === t.value;
           const Icon = t.icon;
@@ -105,7 +105,7 @@ export function PaymentChannelSwitch({
                     </span>
                   )}
                 </span>
-                <span className="block truncate text-xs text-muted">{t.sub}</span>
+                <span className="block text-xs text-muted">{t.sub}</span>
               </span>
             </button>
           );

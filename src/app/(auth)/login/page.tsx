@@ -282,7 +282,7 @@ export default function LoginPage() {
               type="text"
               inputMode="email"
               autoComplete="username"
-              placeholder="votre.email@exemple.ci ou 07 07 07 07 07"
+              placeholder="E-mail ou 07 07 07 07 07"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

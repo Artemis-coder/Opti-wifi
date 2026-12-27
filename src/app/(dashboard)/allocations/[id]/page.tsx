@@ -314,10 +314,10 @@ export default function AllocationDetailPage() {
       {/* ── Si échange groupé : afficher l'ensemble des opérations d'échange ── */}
       {allocation.exchange_group_id && allocation.exchangeOperations && allocation.exchangeOperations.length > 0 && (
         <div className="space-y-3">
-          <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-foreground flex flex-wrap items-center gap-2">
             <Repeat className="w-4 h-4 text-warning-soft-foreground" />
             Opérations associées à cet échange
-            <span className="text-xs font-semibold bg-warning-soft text-warning-soft-foreground px-2 py-0.5 rounded-full">
+            <span className="whitespace-nowrap text-xs font-semibold bg-warning-soft text-warning-soft-foreground px-2 py-0.5 rounded-full">
               Groupe {allocation.exchange_group_id.slice(0, 8)}
             </span>
           </h2>

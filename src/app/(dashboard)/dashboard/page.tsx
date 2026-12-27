@@ -289,7 +289,7 @@ function AdminDashboard() {
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold text-foreground truncate">{c.pos}</span>
                         <span className="block text-xs text-muted truncate">
-                          {c.collector || 'Collecteur'} · {formatCurrencyFCFA(c.collected)}
+                          {formatCurrencyFCFA(c.collected)} · {c.collector || 'Collecteur'}
                         </span>
                       </span>
                       <span className="flex items-center gap-1.5 shrink-0">

@@ -143,7 +143,7 @@ export default function PlatformInvoicesPage() {
             sub: `${stats?.month_count ?? 0} facture${(stats?.month_count ?? 0) > 1 ? 's' : ''} émise${(stats?.month_count ?? 0) > 1 ? 's' : ''}`,
           },
           {
-            label: 'Renouvellements',
+            label: 'Licences renouvelées',
             icon: RefreshCw,
             accent: 'amber',
             value: String(stats?.renewals ?? 0),
@@ -160,12 +160,12 @@ export default function PlatformInvoicesPage() {
       />
 
       <Card>
-        <div className="flex flex-col sm:flex-row gap-4">
-          <div className="relative flex-1">
+        <div className="flex flex-col xl:flex-row xl:items-center gap-3">
+          <div className="relative min-w-0 flex-1">
             <Search className="w-4 h-4 absolute left-3 top-2.5 text-muted" />
             <input
               type="text"
-              placeholder="Rechercher par nom de client..."
+              placeholder="Rechercher un client…"
               value={search}
               onChange={(e) => {
                 setLoading(true);

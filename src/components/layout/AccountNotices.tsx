@@ -107,23 +107,23 @@ export function AccountNotices() {
                 <p className="text-xs text-muted mt-0.5">{n.message}</p>
               </div>
             </div>
-            <div className="flex items-center gap-2 sm:shrink-0 pl-12 sm:pl-0">
+            <div className="flex flex-wrap items-center gap-1 sm:shrink-0 sm:gap-2">
               {n.action && !onTarget && (
                 <Link
                   href={n.action.href}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-xl px-3.5 h-9 text-xs font-semibold transition',
+                    'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 sm:px-3.5 h-9 text-xs font-semibold transition',
                     tone.button
                   )}
                 >
                   {n.action.label}
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="hidden w-3.5 h-3.5 sm:block" />
                 </Link>
               )}
               <button
                 type="button"
                 onClick={() => dismiss(n.id)}
-                className="inline-flex items-center gap-1 rounded-xl px-2.5 h-9 text-xs font-semibold text-muted hover:text-foreground hover:bg-white/60"
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-2.5 h-9 text-xs font-semibold text-muted hover:text-foreground hover:bg-white/60"
                 aria-label={`Masquer : ${n.title}`}
               >
                 <X className="w-3.5 h-3.5" />

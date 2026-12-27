@@ -146,7 +146,7 @@ export function MiniAppShell<T extends string>({ app, tabs, tab, onTab, onRefres
             )}
           </div>
           {/* Passage d'une Mini App à l'autre (la session Telegram est conservée) */}
-          <nav aria-label="Applications OptiSpace" className="mx-auto flex max-w-xl gap-1.5 overflow-x-auto px-4 pb-2.5">
+          <nav aria-label="Applications OptiSpace" className="mx-auto flex max-w-xl gap-1 overflow-x-auto px-4 pb-2.5 min-[400px]:gap-1.5">
             {(Object.keys(APPS) as MiniAppId[]).map((id) => {
               const Icon = APPS[id].icon;
               const active = id === app;
@@ -156,11 +156,11 @@ export function MiniAppShell<T extends string>({ app, tabs, tab, onTab, onRefres
                   href={APPS[id].href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors',
+                    'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium transition-colors min-[400px]:px-3',
                     active ? 'bg-accent text-accent-foreground' : 'bg-default text-muted hover:text-foreground'
                   )}
                 >
-                  <Icon className="size-3.5" aria-hidden />
+                  <Icon className="size-3.5 max-[359px]:hidden" aria-hidden />
                   {APPS[id].short}
                 </Link>
               );

@@ -242,7 +242,7 @@ export default function WifiSpacesPage() {
           <Search className="w-4 h-4 absolute left-3 top-3 text-muted" />
           <input
             type="text"
-            placeholder="Rechercher par nom, ville ou adresse..."
+            placeholder="Nom, ville ou adresse..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="input input--primary w-full pl-9 pr-4"
@@ -276,13 +276,13 @@ export default function WifiSpacesPage() {
             return (
               <Link key={space.id} href={`/spaces/${space.id}`} className="block group">
                 <Card className="space-y-3 h-full">
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2.5 rounded-xl bg-warning-soft text-warning-soft-foreground">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
+                      <div className="shrink-0 p-2.5 rounded-xl bg-warning-soft text-warning-soft-foreground">
                         <MapPin className="w-5 h-5" />
                       </div>
-                      <div>
-                        <h3 className="font-semibold text-sm text-foreground">{space.nom}</h3>
+                      <div className="min-w-0">
+                        <h3 className="font-semibold text-sm text-foreground break-words">{space.nom}</h3>
                         <p className="text-xs text-muted mt-1">{space.description || 'Aucune description'}</p>
                         {(space.adresse || space.ville) && (
                           <div className="flex items-center gap-1 text-xs text-muted mt-1">
@@ -294,7 +294,7 @@ export default function WifiSpacesPage() {
                         )}
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-1">
                       <Badge
                         variant={
                           space.statut === 'actif'
@@ -316,7 +316,8 @@ export default function WifiSpacesPage() {
                             handleToggleStatus(space);
                           }}
                           disabled={togglingId === space.id}
-                          className="opacity-0 group-hover:opacity-100 transition-opacity"
+                          // Écran tactile : toujours visible (pas de survol)
+                          className="transition-opacity focus-visible:opacity-100 md:[@media(hover:hover)]:opacity-0 md:[@media(hover:hover)]:group-hover:opacity-100"
                           title={space.statut === 'actif' ? 'Désactiver' : 'Activer'}
                       >
                           {togglingId === space.id ? (
@@ -395,7 +396,7 @@ export default function WifiSpacesPage() {
                     ]}
                   />
                 </div>
-                <div className="flex gap-3 pt-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+                <div className="btn-row pt-2">
                   <Button type="button" variant="outline" onClick={handleCloseModal}>
                     Annuler
                   </Button>

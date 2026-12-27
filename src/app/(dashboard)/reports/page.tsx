@@ -370,7 +370,7 @@ export default function ReportsPage() {
             Vos encaissements sur la période choisie, en synthèse ou en détail, exportables pour Excel.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row">
+        <div className="btn-row btn-row-auto sm:shrink-0 sm:flex-nowrap">
           <Button size="sm" icon={FileText} onClick={exportPdf} disabled={loading || filtered.length === 0}>
             Exporter en PDF
           </Button>
@@ -443,8 +443,8 @@ export default function ReportsPage() {
 
       {/* Rapports */}
       <Card className="p-0 overflow-hidden">
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 px-4 pt-4 pb-3 ">
-          <div role="tablist" aria-label="Rapport" className="flex gap-1.5 overflow-x-auto -mx-1 px-1">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 pb-3 ">
+          <div role="tablist" aria-label="Rapport" className="flex max-w-full gap-1.5 overflow-x-auto -mx-1 px-1">
             {TABS.map((t) => {
               const Icon = t.icon;
               return (
@@ -467,8 +467,11 @@ export default function ReportsPage() {
               );
             })}
           </div>
-          <Button size="sm" icon={Download} onClick={current.run} disabled={current.count === 0} className="whitespace-nowrap">
-            Exporter pour Excel ({current.count} {current.noun[current.count > 1 ? 1 : 0]})
+          <Button size="sm" icon={Download} onClick={current.run} disabled={current.count === 0} className="w-full sm:w-fit">
+            Exporter pour Excel
+            <span className="hidden sm:inline">
+              ({current.count} {current.noun[current.count > 1 ? 1 : 0]})
+            </span>
           </Button>
         </div>
 

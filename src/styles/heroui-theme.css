@@ -110,6 +110,44 @@
     line-height: 1.2;
   }
 
+  /* Bouton en pleine largeur ou dans une rangée (.btn-row) : si le libellé est plus long que
+     la place (petit écran, texte agrandi), le bouton grandit au lieu de laisser sortir le texte. */
+  .button {
+    max-width: 100%;
+    /* Jamais coupé au milieu d'un mot, même dans une cellule qui l'autorise */
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .button.w-full,
+  .btn-row > .button,
+  .button.flex-1 {
+    height: auto;
+    min-height: calc(var(--spacing) * 10);
+    padding-block: calc(var(--spacing) * 1.5);
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .button--sm.w-full,
+  .btn-row > .button--sm,
+  .button--sm.flex-1 {
+    min-height: calc(var(--spacing) * 9);
+    padding-block: calc(var(--spacing) * 1);
+  }
+  /* Petit écran, texte agrandi dans les réglages du téléphone : même règle pour tous les boutons */
+  @media (max-width: 639px) {
+    .button:not(.button--icon-only) {
+      height: auto;
+      min-height: calc(var(--spacing) * 10);
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .button--sm:not(.button--icon-only) {
+      min-height: calc(var(--spacing) * 9);
+    }
+  }
+
   /* Espacements : padding des cartes identique partout (16 px mobile, 20 px bureau) */
   .card {
     padding: calc(var(--spacing) * 4);

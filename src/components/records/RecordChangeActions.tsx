@@ -171,7 +171,7 @@ export function RecordChangeActions({
       )}
 
       {!pending && !readOnly && (isAdmin || role === 'collecteur') && (
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row">
+        <div className="btn-row btn-row-auto">
           <Button variant="outline" icon={Pencil} onClick={openEdit}>
             {isAdmin ? 'Modifier' : 'Demander une correction'}
           </Button>
@@ -214,7 +214,7 @@ export function RecordChangeActions({
               placeholder="Ex. : j'ai saisi 150 au lieu de 200"
             />
           )}
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row justify-end">
+          <div className="btn-row btn-row-auto justify-end">
             <Button variant="outline" onClick={() => setMode(null)}>
               Annuler
             </Button>
@@ -237,7 +237,7 @@ export function RecordChangeActions({
             L’administrateur de l’espace recevra votre demande et décidera de supprimer {WHAT[type]}.
           </p>
           <Input label="Pourquoi la supprimer ?" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Ex. : saisie en double" />
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row justify-end">
+          <div className="btn-row btn-row-auto justify-end">
             <Button variant="outline" onClick={() => setMode(null)}>
               Annuler
             </Button>

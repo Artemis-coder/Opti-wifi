@@ -412,7 +412,7 @@ export default function SubscriptionPage() {
                 onClick={() => handleRequest()}
               >
                 <RotateCcw className="w-4 h-4" />
-                <span className="ml-2">Me réabonner</span>
+                <span>Me réabonner</span>
               </Button>
             </div>
           )}

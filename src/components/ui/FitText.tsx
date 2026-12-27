@@ -17,6 +17,7 @@ export function FitText({ children, className }: { children: React.ReactNode; cl
     const el = ref.current;
     const box = el?.parentElement;
     if (!el || !box) return;
+    el.style.transition = 'none'; // la mesure lit la taille finale, pas une étape de transition
     const fit = () => {
       el.style.fontSize = ''; // taille définie par les classes
       const available = box.clientWidth;
@@ -29,7 +30,13 @@ export function FitText({ children, className }: { children: React.ReactNode; cl
     fit();
     const observer = new ResizeObserver(fit);
     observer.observe(box);
-    return () => observer.disconnect();
+    // La police définitive peut être plus large que celle affichée au départ
+    let active = true;
+    document.fonts?.ready.then(() => active && fit());
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
   }, [children]);
 
   return (

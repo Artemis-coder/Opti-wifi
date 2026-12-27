@@ -310,8 +310,8 @@ export default function ExchangePage() {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="flex items-center gap-3">
-        <Link href="/allocations" className={buttonClassName({ variant: 'ghost', size: 'sm'})}>
+      <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-3">
+        <Link href="/allocations" className={buttonClassName({ variant: 'ghost', size: 'sm', className: 'max-sm:-ml-3' })}>
             <ArrowLeft className="w-4 h-4" /> Retour
           </Link>
         <h1 className="text-2xl font-semibold tracking-tight text-foreground flex items-center gap-2">
@@ -388,7 +388,7 @@ export default function ExchangePage() {
                   }))}
                   placeholder="Sélectionner un point de vente..."
                   title="Point de Vente concerné"
-                  searchPlaceholder="Rechercher par nom ou ville..."
+                  searchPlaceholder="Nom ou ville…"
                   leadingIcon={<Store className="w-4 h-4 text-warning-soft-foreground" />}
                 />
               </div>
@@ -427,10 +427,10 @@ export default function ExchangePage() {
                   {Object.values(posStockInfo)
                     .filter((s: TicketStockInfo) => s.restant > 0)
                     .map((stock: TicketStockInfo) => (
-                      <div key={stock.ticketType.id} className="flex items-start gap-4 p-3 bg-surface-secondary rounded-xl">
-                        <div className="flex-1">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
+                      <div key={stock.ticketType.id} className="flex flex-col gap-3 p-3 bg-surface-secondary rounded-xl sm:flex-row sm:items-start sm:gap-4">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                            <div className="flex min-w-0 items-center gap-2">
                               <Ticket className="w-4 h-4 text-success-soft-foreground" />
                               <span className="font-semibold text-sm text-foreground">{stock.ticketType.nom}</span>
                             </div>
@@ -438,7 +438,7 @@ export default function ExchangePage() {
                               {formatCurrencyFCFA(stock.prix_unitaire)} / unité
                             </Badge>
                           </div>
-                          <div className="grid grid-cols-3 gap-2 mt-2 text-xs">
+                          <div className="grid grid-cols-3 gap-2 mt-2 text-xs [&>*]:min-w-0 [&>*]:px-1">
                             <div className="text-center p-2 bg-surface rounded-xl">
                               <span className="text-muted">Alloués</span>
                               <span className="block font-semibold text-foreground">{stock.alloue}</span>
@@ -453,7 +453,7 @@ export default function ExchangePage() {
                             </div>
                           </div>
                         </div>
-                        <div className="w-24">
+                        <div className="w-full sm:w-24">
                           <Input
                             type="number"
                             min="0"
@@ -491,7 +491,7 @@ export default function ExchangePage() {
                 </div>
               )}
 
-              <div className="flex pt-4 gap-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+              <div className="btn-row pt-4">
                 <Button type="button" variant="outline" onClick={() => setStep(1)}>
                   <ArrowLeft className="w-4 h-4" /> Retour
                 </Button>
@@ -595,7 +595,7 @@ export default function ExchangePage() {
                 })
               )}
 
-              <div className="flex pt-2 gap-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+              <div className="btn-row pt-2">
                 <Button type="button" size="sm" variant="ghost" onClick={addReceiveLine}>
                   <Plus className="w-4 h-4" /> Ajouter un type
                 </Button>
@@ -625,7 +625,7 @@ export default function ExchangePage() {
                 </div>
               )}
 
-              <div className="flex pt-4 gap-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+              <div className="btn-row pt-4">
                 <Button type="button" variant="outline" onClick={() => setStep(2)}>
                   <ArrowLeft className="w-4 h-4" /> Retour
                 </Button>
@@ -733,7 +733,7 @@ export default function ExchangePage() {
                 />
               </div>
 
-              <div className="pt-4 flex gap-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+              <div className="btn-row pt-4">
                 <Button type="button" variant="outline" onClick={() => setStep(3)}>
                   <ArrowLeft className="w-4 h-4" /> Retour
                 </Button>

@@ -219,7 +219,7 @@ export function ExportClientsModal({
           )}
         </Section>
 
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:justify-end pt-1">
+        <div className="btn-row btn-row-auto justify-end pt-1">
           <Button variant="outline" onClick={onClose}>
             Annuler
           </Button>

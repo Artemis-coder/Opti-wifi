@@ -64,7 +64,7 @@ export function BottomNav({ onOpenMobileMenu, items }: BottomNavProps) {
   );
 
   const itemClass =
-    'flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] outline-none transition-colors tap-target focus-visible:ring-2 focus-visible:ring-focus';
+    'flex min-w-0 flex-auto flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] outline-none transition-colors tap-target focus-visible:ring-2 focus-visible:ring-focus';
 
   return (
     <nav

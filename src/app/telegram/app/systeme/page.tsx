@@ -282,7 +282,7 @@ function IncidentCard({ i, onChanged }: { i: Incident; onChanged?: () => void })
         </Card.Description>
       </Card.Header>
       <Card.Content className="flex flex-col gap-1 text-sm text-muted">
-        <p>Source : {i.source}</p>
+        <p className="wrap-anywhere">Source : {i.source}</p>
         {i.account && <p>Compte visé : {i.account}</p>}
         {/* Route écrite par l'attaquant : affichée telle quelle, comme du texte */}
         {i.route && <p className="truncate font-mono text-xs">{i.route}</p>}

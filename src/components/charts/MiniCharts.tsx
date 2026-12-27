@@ -23,6 +23,14 @@ const axis = (c: ChartColors) => ({
   axisLine: false,
 });
 
+/** Graduation d'un axe : « 412,5 M » plutôt qu'un grand montant coupé sur plusieurs lignes. */
+const compact = new Intl.NumberFormat('fr-FR', { notation: 'compact', maximumFractionDigits: 1 });
+function axisText(v: number, format?: (v: number) => string) {
+  const text = format ? format(v) : String(v);
+  if (text.includes('•')) return '•••'; // montants masqués
+  return Math.abs(v) >= 10_000 ? compact.format(v) : text;
+}
+
 function tooltipStyle(c: ChartColors) {
   return {
     contentStyle: { background: c.surface, border: `1px solid ${c.grid}`, borderRadius: 12, fontSize: 12 },
@@ -97,13 +105,13 @@ export function MiniBarChart({
           <CartesianGrid vertical={horizontal} horizontal={!horizontal} stroke={c.grid} strokeDasharray="4 4" />
           {horizontal ? (
             <>
-              <XAxis type="number" {...axis(c)} tickFormatter={format} allowDecimals={false} />
+              <XAxis type="number" {...axis(c)} tickFormatter={(v: number) => axisText(v, format)} allowDecimals={false} />
               <YAxis type="category" dataKey={xKey} {...axis(c)} width={96} />
             </>
           ) : (
             <>
               <XAxis dataKey={xKey} {...axis(c)} interval="preserveStartEnd" minTickGap={12} />
-              <YAxis {...axis(c)} tickFormatter={format} allowDecimals={false} width={44} />
+              <YAxis {...axis(c)} tickFormatter={(v: number) => axisText(v, format)} allowDecimals={false} width={44} />
             </>
           )}
           <Tooltip {...tooltipStyle(c)} formatter={(v) => (format ? format(Number(v)) : String(v))} />
@@ -154,7 +162,7 @@ export function MiniAreaChart({
           </defs>
           <CartesianGrid vertical={false} stroke={c.grid} strokeDasharray="4 4" />
           <XAxis dataKey={xKey} {...axis(c)} interval="preserveStartEnd" minTickGap={16} />
-          <YAxis {...axis(c)} tickFormatter={format} allowDecimals={false} width={44} />
+          <YAxis {...axis(c)} tickFormatter={(v: number) => axisText(v, format)} allowDecimals={false} width={44} />
           <Tooltip {...tooltipStyle(c)} formatter={(v) => (format ? format(Number(v)) : String(v))} />
           {series.map((s) => (
             <Area key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={c[s.color]} strokeWidth={2} fill={`url(#${id}-${s.key})`} />

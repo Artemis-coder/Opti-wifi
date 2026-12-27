@@ -89,11 +89,11 @@ export function CollectorDashboard() {
               : 'Votre tournée est à jour.'}
           </p>
         </div>
-        <div className="flex gap-2 w-full sm:w-auto">
-          <Link href="/allocations/new" className={buttonClassName({ variant: 'outline', className: 'flex-1 sm:flex-initial'})}>
+        <div className="btn-row btn-row-auto w-full sm:w-auto">
+          <Link href="/allocations/new" className={buttonClassName({ variant: 'outline' })}>
             <Ticket className="w-4 h-4" /> Attribuer des tickets
           </Link>
-          <Link href="/collections/new" className={buttonClassName({ className: 'flex-1 sm:flex-initial'})}>
+          <Link href="/collections/new" className={buttonClassName()}>
             <Receipt className="w-4 h-4" /> Nouvelle collecte
           </Link>
         </div>
@@ -193,9 +193,9 @@ export function CollectorDashboard() {
                           </span>
                         )}
                       </span>
-                      <span className="mt-0.5 flex items-center gap-1 text-xs text-muted truncate">
+                      <span className="mt-0.5 flex items-center gap-1 text-xs text-muted">
                         <MapPin className="w-3 h-3 shrink-0" />
-                        {[p.address, p.city, p.space].filter(Boolean).join(' · ') || 'Adresse non renseignée'}
+                        <span className="truncate">{[p.address, p.city, p.space].filter(Boolean).join(' · ') || 'Adresse non renseignée'}</span>
                       </span>
                       <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                         <span className={cn('inline-flex items-center gap-1 font-semibold', visit.tone)}>
@@ -208,16 +208,16 @@ export function CollectorDashboard() {
                       </span>
                     </Link>
                     {active ? (
-                      <span className="flex gap-2 shrink-0 w-full sm:w-auto">
+                      <span className="btn-row btn-row-auto w-full sm:w-auto">
                         <Link
                           href={`/allocations/new?pos=${p.id}`}
-                          className={buttonClassName({ size: 'sm', variant: 'outline', className: 'flex-1 sm:flex-initial'})}
+                          className={buttonClassName({ size: 'sm', variant: 'outline' })}
                         >
                           <Ticket className="w-4 h-4" /> Tickets
                         </Link>
                         <Link
                           href={`/collections/new?pos=${p.id}`}
-                          className={buttonClassName({ size: 'sm', className: 'flex-1 sm:flex-initial'})}
+                          className={buttonClassName({ size: 'sm' })}
                         >
                           <Receipt className="w-4 h-4" /> Collecter
                         </Link>
@@ -260,8 +260,8 @@ export function CollectorDashboard() {
                     >
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold text-foreground truncate">{c.pos}</span>
-                        <span className="block text-xs text-muted truncate">
-                          {formatDateOnlyFR(c.date)} · {formatCurrencyFCFA(c.collected)}
+                        <span className="block text-xs text-muted">
+                          {formatDateOnlyFR(c.date)} · <span className="whitespace-nowrap">{formatCurrencyFCFA(c.collected)}</span>
                         </span>
                       </span>
                       <span className="flex items-center gap-1.5 shrink-0">

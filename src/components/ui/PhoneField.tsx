@@ -60,7 +60,7 @@ export function PhoneField({
           onChange={onCountryChange}
           options={options}
           searchable
-          searchPlaceholder="Rechercher un pays ou un indicatif…"
+          searchPlaceholder="Pays ou indicatif…"
           title="Pays"
           compactTrigger
           className="w-[7.5rem] shrink-0"
@@ -71,7 +71,7 @@ export function PhoneField({
           type="tel"
           inputMode="tel"
           autoComplete="tel-national"
-          placeholder={selected?.code === 'CI' ? '07 00 00 00 00' : 'Numéro'}
+          placeholder={selected?.code === 'CI' ? '0700000000' : 'Numéro'}
           value={number}
           onChange={(e) => onNumberChange(e.target.value.replace(/[^\d\s.\-]/g, ''))}
           required={required}

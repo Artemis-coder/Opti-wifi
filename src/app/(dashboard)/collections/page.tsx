@@ -129,7 +129,7 @@ export default function CollectionsPage() {
       {!loading && collections.length > 0 && (
         <div className="w-full sm:max-w-xs">
           <Input
-            placeholder="Rechercher par POS ou collecteur..."
+            placeholder="Point de vente, collecteur…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             rightElement={<Search className="w-4 h-4 text-muted" />}
@@ -287,7 +287,7 @@ export default function CollectionsPage() {
                 </div>
 
                 {/* Financial Inset Card */}
-                <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-surface-secondary">
+                <div className="flex flex-wrap justify-between gap-2 p-2.5 rounded-xl bg-surface-secondary">
                   <div>
                     <span className="text-xs font-semibold text-muted block">
                       Attendu
@@ -296,7 +296,7 @@ export default function CollectionsPage() {
                       {formatCurrencyFCFA(Number(c.montant_attendu))}
                     </span>
                   </div>
-                  <div className="text-right">
+                  <div className="ml-auto text-right">
                     <span className="text-xs font-semibold text-muted block">
                       Encaissé
                     </span>
@@ -305,7 +305,7 @@ export default function CollectionsPage() {
                     </span>
                   </div>
                   {Number(c.commission || 0) > 0 && (
-                    <div className="col-span-2 pt-1 border-t border-border flex items-center justify-between text-xs">
+                    <div className="w-full pt-1 border-t border-border flex items-center justify-between text-xs">
                       <span className="text-muted font-medium">Commission</span>
                       <span className="font-semibold text-muted">
                         {formatCurrencyFCFA(Number(c.commission))}
@@ -315,7 +315,7 @@ export default function CollectionsPage() {
                 </div>
 
                 {/* Footer: Date & Écart (Différence) */}
-                <div className="flex items-center justify-between text-xs pt-1 border-t border-separator">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs pt-1 border-t border-separator">
                   <div className="flex items-center gap-1.5 text-xs text-muted">
                     <Calendar className="w-3.5 h-3.5 shrink-0" />
                     <span>{formatDateFR(c.created_at)}</span>

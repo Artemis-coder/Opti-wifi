@@ -207,7 +207,7 @@ export default function PlatformNotificationsPage() {
             Alertes système générées automatiquement pour le Super Admin.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {visibleAlerts.length > 0 && (
             <Button
               variant="outline"

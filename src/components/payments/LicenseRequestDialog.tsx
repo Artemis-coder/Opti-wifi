@@ -242,7 +242,7 @@ function RequestFlow({
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:justify-end">
+        <div className="btn-row btn-row-auto justify-end">
           <Button type="button" variant="outline" onClick={onClose}>
             Annuler
           </Button>
@@ -392,7 +392,7 @@ function RequestFlow({
         </p>
       ) : (
         <>
-          <div className="grid gap-3 sm:gap-4 md:grid-cols-2 md:items-start">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 md:items-start">
             <PaymentPoster method={method} />
 
             <ol className="space-y-4">
@@ -420,7 +420,7 @@ function RequestFlow({
                 <div className="flex-1 min-w-0 text-sm space-y-2">
                   <p className="font-semibold text-foreground">Confirmez votre paiement</p>
                   <Input
-                    placeholder={`ID de transaction ${method.name}`}
+                    placeholder="ID de transaction"
                     helperText="Facultatif : accélère la vérification."
                     value={reference}
                     maxLength={100}
@@ -437,7 +437,7 @@ function RequestFlow({
         Votre compte est activé dès que l&apos;équipe OptiWifi a reçu et vérifié votre justificatif de paiement.
       </p>
 
-      <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+      <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 max-sm:[&>*]:w-full">
         <Button type="button" variant="outline" onClick={onClose}>
           Fermer
         </Button>

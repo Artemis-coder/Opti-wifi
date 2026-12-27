@@ -120,7 +120,7 @@ function RequestCard({ r, onChanged }: { r: DevRequest; onChanged: () => void })
       </Card.Content>
       <Card.Footer className="flex flex-wrap gap-2">
         {r.status === 'plan_ready' && !showFeedback && (
-          <Button className="flex-1" icon={CheckCircle} isLoading={busy === 'approve'} disabled={!!busy} onClick={() => run('approve')}>
+          <Button className="w-full" icon={CheckCircle} isLoading={busy === 'approve'} disabled={!!busy} onClick={() => run('approve')}>
             Valider le plan
           </Button>
         )}

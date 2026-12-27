@@ -59,12 +59,12 @@ export function NewTicketForm({ endpoint, clients, onCreated, onCancel }: NewTic
           onChange={setOrganizationId}
           options={clients}
           placeholder="Choisir un client"
-          searchPlaceholder="Rechercher un client…"
+          searchPlaceholder="Nom du client…"
         />
       )}
       <Input
         label="Sujet *"
-        placeholder={category === 'feature' ? 'ex : Exporter les collectes en Excel' : "ex : Impossible d'enregistrer une collecte"}
+        placeholder={category === 'feature' ? 'ex : Exporter les collectes en Excel' : "ex : Collecte non enregistrée"}
         value={subject}
         maxLength={200}
         onChange={(e) => setSubject(e.target.value)}
@@ -100,7 +100,7 @@ export function NewTicketForm({ endpoint, clients, onCreated, onCancel }: NewTic
           className="textarea textarea--primary w-full"
         />
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:justify-end pt-1">
+      <div className="btn-row btn-row-auto justify-end pt-1">
         <Button type="button" variant="outline" onClick={onCancel}>
           Annuler
         </Button>

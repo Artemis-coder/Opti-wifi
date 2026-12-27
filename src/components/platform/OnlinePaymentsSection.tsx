@@ -175,7 +175,14 @@ export function OnlinePaymentsSection() {
                     <td className="px-3 py-2 text-muted">{p.plan_name || '—'}</td>
                     <td className="px-3 py-2 font-semibold text-foreground">{money(p.amount, p.currency)}</td>
                     <td className="px-3 py-2 text-muted">
-                      {p.amount_charged ? `${money(p.amount_charged, p.currency)} / ${money(p.amount_net, p.currency)}` : '—'}
+                      {p.amount_charged ? (
+                        <>
+                          <span className="md:block">{money(p.amount_charged, p.currency)} / </span>
+                          <span className="md:block">{money(p.amount_net, p.currency)}</span>
+                        </>
+                      ) : (
+                        '—'
+                      )}
                     </td>
                     <td className="px-3 py-2 text-muted">{p.network || '—'}</td>
                     <td className="px-3 py-2 text-muted font-mono text-xs">{p.transaction_reference || '—'}</td>
