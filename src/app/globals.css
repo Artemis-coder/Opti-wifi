@@ -519,3 +519,14 @@ html[data-confidential-mask] [data-confidential-overlay] {
     color: #94a3b8;
   }
 }
+
+/* Écrans « Oups ! » (hors-connexion/) : couleurs du dessin en mode sombre, les mêmes que ART_DARK dans art.ts */
+[data-theme='dark'] .oups-dessin {
+  --oups-fond: #15251c;
+  --oups-ombre: #0e1a13;
+  --oups-corps: #eef6f1;
+  --oups-trait: #4d8c67;
+  --oups-eteint: #5d7f6b;
+  --oups-borne: #3f9e63;
+  --oups-encre: #c2e5cf;
+}

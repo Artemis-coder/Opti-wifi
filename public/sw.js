@@ -2,22 +2,43 @@
  * 1. Mode hors ligne : garde une copie des pages, des fichiers de l'application et des
  *    réponses /api (GET) ; le réseau est toujours prioritaire, la copie sert quand il manque.
  *    Les données lues via /api/db (POST) sont gardées par l'application (IndexedDB).
- * 2. Notifications push : reçues même lorsque le site est fermé, ouvrent la page concernée. */
+ * 2. Page de secours « Oups ! » quand une page ne peut pas s'ouvrir et n'a pas de copie
+ *    (dossier hors-connexion/ : `npm run offline:page` refait la page et sa version ci-dessous).
+ * 3. Notifications push : reçues même lorsque le site est fermé, ouvrent la page concernée. */
 
 const VERSION = 'v1';
 const PAGES = `optispace-pages-${VERSION}`;
 const STATIC = `optispace-static-${VERSION}`;
 const API = `optispace-api-${VERSION}`;
+/* Page de secours : change avec son contenu. Hors du préfixe « optispace- », que la déconnexion efface : elle ne contient
+ * aucune donnée et doit rester disponible à l'écran de connexion. */
+const SECOURS = 'secours-optispace-f1f816343e1c';
+const SECOURS_PAGE = '/hors-connexion.html';
 // En développement, les fichiers changent sans changer de nom : jamais servis du cache en premier
 const DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 
-self.addEventListener('install', () => self.skipWaiting());
+async function keepRescue() {
+  const cache = await caches.open(SECOURS);
+  if (await cache.match(SECOURS_PAGE)) return;
+  const response = await fetch(SECOURS_PAGE, { cache: 'reload' });
+  if (cacheable(response)) await cache.put(SECOURS_PAGE, response);
+}
+
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  // Sans la page de secours, le mode hors ligne et les notifications doivent marcher quand même
+  event.waitUntil(keepRescue().catch(() => {}));
+});
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k.startsWith('optispace-') && ![PAGES, STATIC, API].includes(k)).map((k) => caches.delete(k)))
+        Promise.all(
+          keys
+            .filter((k) => (k.startsWith('optispace-') || k.startsWith('secours-optispace-')) && ![PAGES, STATIC, API, SECOURS].includes(k))
+            .map((k) => caches.delete(k))
+        )
       )
       .then(() => self.clients.claim())
   );
@@ -34,22 +55,76 @@ function cacheable(response) {
   return response && response.ok && response.type === 'basic' && !response.redirected;
 }
 
+// Panne de l'hébergement, et non une réponse d'OptiSpace (même règle que hors-connexion/diagnose.ts)
+function hostDown(response) {
+  return [502, 503, 504].includes(response.status) || (response.status >= 500 && response.headers.has('x-vercel-error'));
+}
+
 // Réseau d'abord, copie si le réseau manque
-async function networkFirst(request, cacheName, { fallbackToPage } = {}) {
+async function networkFirst(event, cacheName) {
+  const { request } = event;
   const cache = await caches.open(cacheName);
   try {
     const response = await fetch(request);
-    if (cacheable(response)) cache.put(request, response.clone());
+    if (cacheable(response)) event.waitUntil(cache.put(request, response.clone()));
     return response;
   } catch (err) {
     const cached = await cache.match(request);
     if (cached) return cached;
-    if (fallbackToPage) {
-      // Page jamais ouverte hors ligne : la même page sans paramètres, sinon l'accueil
-      const url = new URL(request.url);
-      const page = (await cache.match(url.origin + url.pathname, { ignoreSearch: true })) || (await cache.match(url.origin + '/dashboard'));
-      if (page) return page;
-    }
+    throw err;
+  }
+}
+
+// Données : comme networkFirst, la copie sert aussi quand l'hébergement est en panne. Sans copie, l'onglet est prévenu :
+// si la page n'a rien d'autre à montrer, elle affiche « Oups ! » (hors-connexion/components/data-guard.tsx)
+async function data(event) {
+  const cache = await caches.open(API);
+  const missing = async () => {
+    const client = event.clientId && (await self.clients.get(event.clientId));
+    if (client) client.postMessage({ type: 'optispace:data-missing', path: new URL(event.request.url).pathname });
+  };
+  try {
+    const response = await fetch(event.request);
+    if (hostDown(response)) {
+      const cached = await cache.match(event.request);
+      if (cached) return cached;
+      event.waitUntil(missing());
+    } else if (cacheable(response)) event.waitUntil(cache.put(event.request, response.clone()));
+    return response;
+  } catch (err) {
+    const cached = await cache.match(event.request);
+    if (cached) return cached;
+    // Demande abandonnée par la page elle-même (recherche retapée, écran quitté) : rien ne manque
+    if (!event.request.signal.aborted) event.waitUntil(missing());
+    throw err;
+  }
+}
+
+/** La page de secours, réglée sur ce qui s'est passé. */
+async function rescue(outage) {
+  const kept = await (await caches.open(SECOURS)).match(SECOURS_PAGE);
+  if (!kept) return null;
+  const html = (await kept.text()).replace('data-outage="offline"', `data-outage="${outage}"`);
+  return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+}
+
+// Ouverture d'une page : le réseau, sinon sa copie, sinon la page de secours
+async function openPage(event) {
+  const { request } = event;
+  const cache = await caches.open(PAGES);
+  const url = new URL(request.url);
+  try {
+    const response = await fetch(request);
+    if (hostDown(response)) return (await rescue('down')) || response;
+    if (cacheable(response)) event.waitUntil(cache.put(request, response.clone()));
+    return response;
+  } catch (err) {
+    const cached = (await cache.match(request)) || (await cache.match(url.origin + url.pathname, { ignoreSearch: true }));
+    if (cached) return cached;
+    const dashboard = () => cache.match(url.origin + '/dashboard');
+    // Ouverture de l'application (icône de l'écran d'accueil) : le tableau de bord gardé, comme en ligne
+    const page = ['/', '/login'].includes(url.pathname) ? (await dashboard()) || (await rescue('offline')) : (await rescue('offline')) || (await dashboard());
+    if (page) return page;
     throw err;
   }
 }
@@ -75,17 +150,20 @@ self.addEventListener('fetch', (event) => {
   if (path === '/api/ping' || path.startsWith('/api/auth/') || path.startsWith('/ingest') || path.startsWith('/_next/webpack-hmr')) return;
 
   if (path.startsWith('/_next/static/') || path.startsWith('/assets/') || /\.(png|jpg|jpeg|svg|ico|webp|woff2?)$/.test(path)) {
-    event.respondWith(DEV ? networkFirst(request, STATIC) : cacheFirst(request));
+    event.respondWith(DEV ? networkFirst(event, STATIC) : cacheFirst(request));
     return;
   }
   if (path.startsWith('/api/')) {
-    event.respondWith(networkFirst(request, API));
+    event.respondWith(data(event));
     return;
   }
   // Pages et données de navigation Next.js (RSC)
   const isRsc = request.headers.get('RSC') === '1' || url.searchParams.has('_rsc');
-  if (request.mode === 'navigate' || isRsc) {
-    event.respondWith(networkFirst(request, PAGES, { fallbackToPage: request.mode === 'navigate' }));
+  if (request.mode === 'navigate') {
+    event.respondWith(openPage(event));
+    event.waitUntil(keepRescue().catch(() => {}));
+  } else if (isRsc) {
+    event.respondWith(networkFirst(event, PAGES));
   }
 });
 

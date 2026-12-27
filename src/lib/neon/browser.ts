@@ -20,6 +20,8 @@ function initBrowserClient() {
         const res = await fetch('/api/auth/session', {
           credentials: 'include',
         });
+        // Serveur en panne : la session n'est pas perdue, on garde la dernière vérifiée (comme sans réseau)
+        if (res.status >= 500) throw new TypeError('serveur indisponible');
         if (!res.ok) {
           offline.rememberSessionUser(null);
           return { data: { user: null }, error: null };

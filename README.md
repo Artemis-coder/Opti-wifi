@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <strong>Version actuelle : v1.28.0</strong> — <a href="./RELEASE_NOTES_v1.28.0.md">notes de version</a>
+  <strong>Version actuelle : v1.29.0</strong> — <a href="./RELEASE_NOTES_v1.29.0.md">notes de version</a>
 </p>
 
 ---
@@ -74,6 +74,7 @@
 | 💳 **Abonnement** | Forfait, quotas, demande de renouvellement validée par le super admin, réabonnement par Wave (QR code), factures PDF, rappels J-10 / J-5 / J-2, consultation seule à l'expiration |
 | 🔔 **Notifications** | Cloche, push même site fermé, le téléphone du point de vente sonne à chaque allocation ou collecte |
 | 📴 **Mode hors ligne** | Copie locale des données, saisie sans réseau, synchronisation au retour |
+| 🔌 **Écrans « Oups ! »** | Sans connexion ou pendant une panne, un écran clair avec « Réessayer » quand il n'y a rien à montrer ([détail](./hors-connexion/README.md)) |
 | 📱 **Mobile-first** | Barre de navigation en bas, tableaux en cartes, zones de tap ≥ 44 px, guide de démarrage interactif |
 | 🔐 **Compte** | Connexions & appareils, mot de passe temporaire à changer, téléchargement des données et suppression de compte (RGPD) |
 
@@ -202,6 +203,7 @@ src/
     ├── github.ts               # PR et releases du dépôt
     ├── system-health.ts        # État du système
     └── tenant.ts quotas.ts …   # Isolation, quotas, règles métier
+hors-connexion/                 # Écrans « Oups ! » (page de secours, diagnostic) : voir son README
 supabase/                       # Schéma Neon et migrations idempotentes (nom hérité)
 docs/                           # Procédures, environnements, sécurité
 ```
@@ -331,6 +333,7 @@ Schéma et migrations : `supabase/neon_schema.sql` puis `supabase/migrations/*.s
 
 | Version | Contenu |
 |---|---|
+| [**v1.29.0**](./RELEASE_NOTES_v1.29.0.md) | Écrans « Oups ! » quand la connexion manque ou qu'OptiSpace ne répond pas |
 | [**v1.26.2**](./RELEASE_NOTES_v1.26.2.md) | Qualité du code : 0 erreur ESLint, sans changement de comportement |
 | [**v1.26.1**](./RELEASE_NOTES_v1.26.1.md) | Correctif de sécurité Next.js 16.4.6, rotation automatique des sauvegardes Neon |
 | [**v1.26.0**](./RELEASE_NOTES_v1.26.0.md) | 4 Mini Apps Telegram (Business, IA, Paiement, Système) avec KPI et graphiques ; chiffres alignés sur le tableau de bord |

@@ -2,6 +2,9 @@
 import { query, queryOne, getSql } from './db';
 import { neon } from '@neondatabase/serverless';
 import type { NeonQueryFunction } from '@neondatabase/serverless';
+import { MISSING_EVENT } from '@hors-connexion/data';
+import { hostDown } from '@hors-connexion/diagnose';
+import { sendFailure } from '@hors-connexion/texts';
 
 export { query, queryOne };
 
@@ -395,6 +398,12 @@ export class TableBuilder {
         credentials: 'include',
         body: JSON.stringify(spec),
       });
+      // Hébergement en panne : les lectures utilisent la copie locale, comme sans réseau ; une écriture n'est
+      // jamais mise en attente ici (elle a pu arriver), elle est refusée avec un message
+      if (hostDown(res)) {
+        if (!isRead) return { data: null, error: makeError(sendFailure('down')) };
+        throw new TypeError('hébergement en panne');
+      }
     } catch (err) {
       if (!offline.isNetworkError(err)) throw err;
       if (isRead) {
@@ -408,6 +417,8 @@ export class TableBuilder {
           window.dispatchEvent(new CustomEvent(offline.OFFLINE_EVENTS.servedFromCache, { detail: cached.at }));
           return cached.data as SupabaseResult<any>;
         }
+        // Aucune copie : si la page n'a rien d'autre à montrer, elle affiche « Oups ! »
+        window.dispatchEvent(new CustomEvent(MISSING_EVENT, { detail: `db:${this.tableName}` }));
         return { data: this._single || this._maybeSingle ? null : [], error: makeError('Hors ligne : ces données ne sont pas encore disponibles sur cet appareil.') };
       }
       if (writableOffline) {
@@ -958,6 +969,8 @@ export class NeonClient {
         const res = await fetch('/api/auth/session', {
           credentials: 'include',
         });
+        // Serveur en panne : la session n'est pas perdue, on garde la dernière vérifiée (comme sans réseau)
+        if (res.status >= 500) throw new TypeError('serveur indisponible');
         if (!res.ok) {
           offline.rememberSessionUser(null);
           return { data: { user: null }, error: null };
