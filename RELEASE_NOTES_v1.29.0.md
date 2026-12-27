@@ -1,8 +1,9 @@
 # OptiSpace v1.29.0 — Écrans « Oups ! » quand la connexion manque
 
-**Date :** 27 décembre 2026 (sur develop, mise en production en attente)
+**Date :** 27 décembre 2026
 **Production :** https://www.optiwifi.site
 **Depuis :** v1.28.0 (25/12/2026)
+**PR de mise en production :** #113
 
 Aucune migration, aucune variable d'environnement, aucune dépendance ajoutée.
 
@@ -33,6 +34,7 @@ Aucune migration, aucune variable d'environnement, aucune dépendance ajoutée.
 
 ## 🗄️ Base de données
 - Aucune migration.
+- Sauvegarde faite avant la PR : snapshot Neon `backup-2026-12-27-v1.29.0` de la branche production (27/12/2026 22:00 UTC), sans suppression.
 
 ## ⚠️ Points connus
 - À la toute première visite sans réseau, rien ne peut s'afficher : la page de secours s'installe à la première ouverture réussie.
