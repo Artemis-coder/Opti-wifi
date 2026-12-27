@@ -22,6 +22,13 @@ export function DataGuard({ children }: { children: React.ReactNode }) {
   // La personne a touché la page depuis son ouverture (ex. : autre période) : revenir au tableau de bord gardé a un sens
   const [touched, setTouched] = useState(false);
   const relaunched = useRef(0);
+  // Autre page : le problème de la précédente est oublié, elle aura sa chance au retour
+  const [seen, setSeen] = useState(path);
+  if (seen !== path) {
+    setSeen(path);
+    setMissing(null);
+    setTouched(false);
+  }
   const here = useRef(path);
   useEffect(() => {
     here.current = path;
@@ -54,7 +61,6 @@ export function DataGuard({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Autre page ouverte depuis le menu : elle a sa chance
   const shown = missing?.path === path ? missing : null;
   return (
     <>

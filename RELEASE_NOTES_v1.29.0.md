@@ -41,6 +41,6 @@ Aucune migration, aucune variable d'environnement, aucune dépendance ajoutée.
 - Le site vitrine (space.optiwifi.site) est un projet à part : il n'est pas concerné par cette version.
 
 ## ✅ Vérifications
-- 12 tests automatiques (`npm run offline:test`), `tsc` et ESLint sans erreur, build réussi.
+- 13 tests automatiques (`npm run offline:test`), `tsc` et ESLint sans erreur, build réussi.
 - Dans un vrai Chromium, avec des données d'exemple et des pannes provoquées : les 4 comptes (administrateur, collecteur, point de vente, super admin), téléphone et ordinateur, clair et sombre.
 - File hors ligne : une collecte saisie sans réseau, passage par l'écran « Oups ! », puis envoi une seule fois au retour ; une saisie faite avec la v1.28.0 est bien envoyée après la mise à jour.

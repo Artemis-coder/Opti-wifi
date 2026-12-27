@@ -1,10 +1,10 @@
 /**
  * Données sans lesquelles une page n'a rien à montrer. Quand l'une d'elles manque (pas de réseau et pas de copie sur
- * l'appareil), components/data-guard.tsx affiche « Oups ! » à la place de zéros ou d'une liste vide.
+ * l'appareil, ou OptiSpace n'a pas pu la lire), components/data-guard.tsx affiche « Oups ! » à la place de zéros ou d'une liste vide.
  *
- * Deux sources préviennent, seulement quand il n'existe AUCUNE copie :
- * - public/sw.js pour les adresses /api (message MISSING_MESSAGE, avec l'adresse) ;
- * - src/lib/neon/query-builder.ts pour les tables (événement MISSING_EVENT, « db:table »).
+ * Deux sources préviennent :
+ * - public/sw.js pour les adresses /api, sans copie ou sur une erreur 500 (message MISSING_MESSAGE, avec l'adresse) ;
+ * - src/lib/neon/query-builder.ts pour les tables (événement MISSING_EVENT, « db:table »), sans copie.
  * Une donnée secondaire (cloche, badge du forfait, encart) ne figure pas ici : la page reste affichée.
  */
 export const MISSING_MESSAGE = 'optispace:data-missing';

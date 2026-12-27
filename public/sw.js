@@ -89,6 +89,9 @@ async function data(event) {
       const cached = await cache.match(event.request);
       if (cached) return cached;
       event.waitUntil(missing());
+    } else if (response.status >= 500) {
+      // OptiSpace répond mais n'a pas pu lire la donnée : jamais remplacée par une ancienne copie, l'onglet est prévenu
+      event.waitUntil(missing());
     } else if (cacheable(response)) event.waitUntil(cache.put(event.request, response.clone()));
     return response;
   } catch (err) {

@@ -167,6 +167,13 @@ describe('service worker', () => {
     await assert.rejects(w.data('/api/reports', true), 'demande abandonnée');
     assert.deepEqual(w.told.map((m) => (m as { path: string }).path), ['/api/support', '/api/invoices']);
   });
+  it('données illisibles côté serveur (500) : la réponse passe, et l’onglet est prévenu', async () => {
+    const { w, set } = site();
+    await w.data('/api/dashboard');
+    set('bug');
+    assert.equal((await w.data('/api/dashboard'))!.status, 500);
+    assert.deepEqual(w.told.map((m) => (m as { path: string }).path), ['/api/dashboard']);
+  });
   it('sans page de secours gardée, rien ne casse, et les notifications restent', async () => {
     const w = worker(cut);
     await w.run('install');
