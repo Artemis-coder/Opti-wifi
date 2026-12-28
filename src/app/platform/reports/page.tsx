@@ -232,9 +232,9 @@ export default function PlatformReportsPage() {
         <h2 className="text-xs font-semibold text-muted mb-3">Export de Données (CSV)</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           {EXPORTS.map((exp: { type: ExportType; label: string; description: string }) => (
-            <Card key={exp.type} className="flex items-center justify-between gap-4">
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-xl bg-default mt-0.5">
+            <Card key={exp.type} className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <div className="flex min-w-0 flex-1 basis-40 items-start gap-3">
+                <div className="shrink-0 p-2 rounded-xl bg-default mt-0.5">
                   <FileSpreadsheet className="w-5 h-5 text-success-soft-foreground" />
                 </div>
                 <div>

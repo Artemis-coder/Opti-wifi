@@ -31,6 +31,7 @@ import { useAuthStore } from '@/lib/stores/authStore';
 import { useSpaceStore } from '@/lib/stores/spaceStore';
 import { PointOfSale, TicketType, Collection, CollectionInsert, CollectionItem, CollectionItemInsert, TicketAllocation } from '@/types/database';
 import { DateField } from '@/components/ui/DateField';
+import { FitText } from '@/components/ui/FitText';
 
 export default function NewCollectionWizard() {
   const router = useRouter();
@@ -599,15 +600,15 @@ export default function NewCollectionWizard() {
                     }))}
                     placeholder="Sélectionner un point de vente..."
                     title="Choisir le Point de Vente"
-                    searchPlaceholder="Rechercher par nom ou ville..."
+                    searchPlaceholder="Nom ou ville…"
                     leadingIcon={<Store className="w-4 h-4 text-success-soft-foreground" />}
                     error={errors.posId}
                   />
 
                   {selectedPos && (
-                    <div className="mt-3 p-3 bg-surface-secondary rounded-xl flex items-center justify-between text-xs">
-                      <span className="text-muted">Localisation :</span>
-                      <span className="font-semibold text-foreground">
+                    <div className="mt-3 p-3 bg-surface-secondary rounded-xl flex items-start justify-between gap-3 text-xs">
+                      <span className="shrink-0 text-muted">Localisation :</span>
+                      <span className="min-w-0 text-right font-semibold text-foreground">
                         {selectedPos.ville || 'Non renseignée'}
                         {selectedPos.adresse ? ` — ${selectedPos.adresse}` : ''}
                       </span>
@@ -670,23 +671,23 @@ export default function NewCollectionWizard() {
               ) : (
                 <div className="space-y-3">
                   {/* Quick-fill action bar */}
-                  <div className="flex items-center justify-between gap-2 p-2.5 bg-default rounded-xl text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-default rounded-xl text-xs">
                     <span className="font-semibold text-muted flex items-center gap-1.5">
                       <Info className="w-3.5 h-3.5 text-accent" />
                       Remplissage rapide :
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="btn-row btn-row-auto max-sm:w-full">
                       <button
                         type="button"
                         onClick={setAllSold}
-                        className="px-2.5 py-1 bg-surface border border-border rounded-xl text-foreground font-semibold hover:border-success hover:text-success-soft-foreground transition"
+                        className="min-h-9 px-2.5 py-1 bg-surface border border-border rounded-xl text-foreground font-semibold hover:border-success hover:text-success-soft-foreground transition"
                 >
                         Tous vendus (0)
                       </button>
                       <button
                         type="button"
                         onClick={setNoneSold}
-                        className="px-2.5 py-1 bg-surface border border-border rounded-xl text-foreground font-semibold hover:border-accent hover:text-accent transition"
+                        className="min-h-9 px-2.5 py-1 bg-surface border border-border rounded-xl text-foreground font-semibold hover:border-accent hover:text-accent transition"
                 >
                         Aucun vendu
                       </button>
@@ -774,7 +775,7 @@ export default function NewCollectionWizard() {
                 </div>
               )}
 
-              <div className="flex pt-4 gap-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+              <div className="btn-row pt-4">
                 <Button variant="outline" onClick={() => setStep(1)}>
                   <ArrowLeft className="w-4 h-4" /> Retour
                 </Button>
@@ -817,7 +818,7 @@ export default function NewCollectionWizard() {
                   Montant Théorique à Encaisser en Caisse
                 </p>
                 <p className="text-3xl sm:text-4xl font-semibold text-success-soft-foreground">
-                  {formatCurrencyFCFA(montantAttendu)}
+                  <FitText>{formatCurrencyFCFA(montantAttendu)}</FitText>
                 </p>
                 <p className="text-xs text-muted">
                   Correspondant à <strong>{totalSoldTickets}</strong> ticket{totalSoldTickets > 1 ? 's' : ''} vendu{totalSoldTickets > 1 ? 's' : ''} au total.
@@ -867,7 +868,7 @@ export default function NewCollectionWizard() {
                 </Alert>
               )}
 
-              <div className="flex pt-4 gap-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+              <div className="btn-row pt-4">
                 <Button variant="ghost" onClick={() => setStep(2)}>
                   <ArrowLeft className="w-4 h-4" /> Modifier le comptage
                 </Button>
@@ -994,7 +995,7 @@ export default function NewCollectionWizard() {
                 </div>
               )}
 
-              <div className="flex pt-4 gap-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+              <div className="btn-row pt-4">
                 <Button variant="outline" onClick={() => setStep(3)}>
                   <ArrowLeft className="w-4 h-4" /> Retour
                 </Button>
@@ -1033,25 +1034,25 @@ export default function NewCollectionWizard() {
                 <div className="p-3 bg-default rounded-xl">
                   <p className="text-xs text-muted font-semibold">Attendu</p>
                   <p className="text-base sm:text-lg font-semibold text-foreground">
-                    {formatCurrencyFCFA(montantAttendu)}
+                    <FitText>{formatCurrencyFCFA(montantAttendu)}</FitText>
                   </p>
                 </div>
                 <div className="p-3 bg-default rounded-xl">
                   <p className="text-xs text-muted font-semibold">Compté Réel</p>
                   <p className="text-base sm:text-lg font-semibold text-success-soft-foreground">
-                    {formatCurrencyFCFA(collecteNum)}
+                    <FitText>{formatCurrencyFCFA(collecteNum)}</FitText>
                   </p>
                 </div>
                 <div className="p-3 bg-default rounded-xl">
                   <p className="text-xs text-muted font-semibold">Commission</p>
                   <p className="text-base sm:text-lg font-semibold text-foreground">
-                    {formatCurrencyFCFA(commissionNum)}
+                    <FitText>{formatCurrencyFCFA(commissionNum)}</FitText>
                   </p>
                 </div>
                 <div className="p-3 bg-default rounded-xl">
                   <p className="text-xs text-muted font-semibold">Net Caisse</p>
                   <p className="text-base sm:text-lg font-semibold text-accent">
-                    {formatCurrencyFCFA(collecteNum - commissionNum)}
+                    <FitText>{formatCurrencyFCFA(collecteNum - commissionNum)}</FitText>
                   </p>
                 </div>
               </div>
@@ -1103,8 +1104,8 @@ export default function NewCollectionWizard() {
                   }
                   placeholder={
                     difference !== 0
-                      ? 'Ex: Erreur de rendu de monnaie signalée par le gérant, billet déchiré...'
-                      : 'Observations particulières sur le point de vente ou la collecte...'
+                      ? 'Ex. : erreur de rendu de monnaie'
+                      : 'Vos observations…'
                   }
                   value={notes}
                   onChange={(e) => {
@@ -1126,7 +1127,7 @@ export default function NewCollectionWizard() {
               </div>
 
               {/* Final Actions */}
-              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row pt-4 border-t border-border [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+              <div className="btn-row pt-4 border-t border-border">
                 <Button
                   type="button"
                   variant="ghost"

@@ -47,9 +47,17 @@ export function PaymentPoster({ method, className }: { method: PublicPaymentMeth
           // eslint-disable-next-line @next/next/no-img-element
           <img src={method.brand_logo} alt="" className="h-16 sm:h-20 w-auto shrink-0 object-contain" />
         )}
-        <p className="font-semibold leading-none tracking-tight drop-shadow-sm">
+        <p className="min-w-0 font-semibold leading-none tracking-tight drop-shadow-sm">
           <span className="block text-2xl">Payez</span>
-          <span className="block text-[2.5rem] leading-none whitespace-nowrap">avec {method.name}</span>
+          {/* Nom long (« Orange Money Côte d'Ivoire ») : plus petit et sur deux lignes, jamais coupé */}
+          <span
+            className={cn(
+              'block',
+              method.name.length <= 8 ? 'text-[2.5rem] leading-none whitespace-nowrap' : 'text-[1.75rem] leading-tight text-balance wrap-anywhere'
+            )}
+          >
+            avec {method.name}
+          </span>
         </p>
       </div>
 
@@ -107,8 +115,8 @@ function useCopy() {
 export function PayNumber({ method }: { method: PublicPaymentMethod }) {
   const { copied, copy } = useCopy();
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-border p-3.5">
-      <div className="min-w-0">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-3.5">
+      <div className="min-w-0 flex-1 basis-40">
         <p className="font-mono text-base sm:text-lg font-semibold text-foreground break-words">{method.account_number}</p>
         {method.account_name && <p className="text-xs text-muted">Au nom de {method.account_name}</p>}
       </div>

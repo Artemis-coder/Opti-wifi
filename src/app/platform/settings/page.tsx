@@ -333,7 +333,7 @@ function PlatformSettingsContent() {
               label="Message de maintenance"
               value={getString('maintenance_message', '')}
               onChange={(e) => updateValue('maintenance_message', e.target.value)}
-              placeholder="La plateforme est actuellement en maintenance..."
+              placeholder="Maintenance en cours…"
             />
           </Card>
 

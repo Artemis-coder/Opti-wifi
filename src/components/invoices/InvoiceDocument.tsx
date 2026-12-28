@@ -49,7 +49,7 @@ export function InvoiceDocument({ invoice, issuer }: { invoice: InvoiceDetail; i
       </header>
 
       {/* Client */}
-      <section className="grid sm:grid-cols-2 gap-3 sm:gap-4">
+      <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         <div className="space-y-1">
           <p className="text-xs font-semibold text-muted">Facturé à</p>
           <p className="font-semibold">{to.name || '—'}</p>
@@ -74,9 +74,9 @@ export function InvoiceDocument({ invoice, issuer }: { invoice: InvoiceDetail; i
           <thead>
             <tr className="border-b-2 border-border text-left">
               <th className="py-2 font-semibold">Désignation</th>
-              <th className="py-2 font-semibold text-right">Qté</th>
+              <th className="py-2 font-semibold text-right hidden sm:table-cell print:table-cell">Qté</th>
               <th className="py-2 font-semibold text-right hidden sm:table-cell print:table-cell">Prix unitaire</th>
-              <th className="py-2 font-semibold text-right">Montant</th>
+              <th className="w-[8.5rem] py-2 font-semibold text-right sm:w-auto print:w-auto">Montant</th>
             </tr>
           </thead>
           <tbody>
@@ -87,7 +87,7 @@ export function InvoiceDocument({ invoice, issuer }: { invoice: InvoiceDetail; i
                   {months} mois · {longDate(invoice.period_start)} → {longDate(invoice.period_end)}
                 </p>
               </td>
-              <td className="py-3 text-right tabular-nums whitespace-nowrap">{months} mois</td>
+              <td className="py-3 text-right tabular-nums whitespace-nowrap hidden sm:table-cell print:table-cell">{months} mois</td>
               <td className="py-3 text-right tabular-nums whitespace-nowrap hidden sm:table-cell print:table-cell">
                 {formatCurrencyFCFA(unit)}
               </td>
@@ -118,7 +118,7 @@ export function InvoiceDocument({ invoice, issuer }: { invoice: InvoiceDetail; i
             {invoice.payment_reference && (
               <>
                 {' '}
-                · Réf. <span className="font-mono">{invoice.payment_reference}</span>
+                · Réf. <span className="font-mono wrap-anywhere">{invoice.payment_reference}</span>
               </>
             )}
           </p>

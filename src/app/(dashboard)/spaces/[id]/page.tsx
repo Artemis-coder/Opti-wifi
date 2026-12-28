@@ -315,7 +315,7 @@ export default function SpaceDashboardPage() {
 
 {/* Linked POS Summary */}
        <Card>
-         <div className="flex items-center justify-between">
+         <div className="flex flex-wrap items-center justify-between gap-2">
            <PosSummary
              linkedPosCount={linkedPos.length}
              activePosCount={linkedPos.filter((p: PointOfSale) => p.statut === 'actif').length}
@@ -477,7 +477,7 @@ export default function SpaceDashboardPage() {
             </h2>
             <Link
               href="/collections"
-              className="text-xs font-semibold text-warning-soft-foreground hover:text-warning-soft-foreground"
+              className="shrink-0 whitespace-nowrap text-xs font-semibold text-warning-soft-foreground hover:text-warning-soft-foreground"
              >
               Voir tout →
             </Link>
@@ -737,7 +737,7 @@ export default function SpaceDashboardPage() {
                   </label>
                   <StatusField name="statut" defaultValue={space.statut} />
                 </div>
-                <div className="flex gap-3 pt-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+                <div className="btn-row pt-2">
                   <Button
                     type="button"
                     variant="outline"

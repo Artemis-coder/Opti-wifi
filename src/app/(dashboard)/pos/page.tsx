@@ -125,7 +125,7 @@ async function loadData() {
           <Search className="w-4 h-4 absolute left-3 top-3 text-muted" />
           <input
             type="text"
-            placeholder="Rechercher par nom ou ville..."
+            placeholder="Nom ou ville…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="input input--primary w-full pl-9 pr-4"
@@ -157,20 +157,20 @@ async function loadData() {
           {filteredPos.map((pos: PointOfSale) => (
             <Link key={pos.id} href={`/pos/${pos.id}`} className="block group">
               <Card className="space-y-4 hover:border-warning/50 transition cursor-pointer h-full">
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-accent-soft text-accent">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="shrink-0 p-2.5 rounded-xl bg-accent-soft text-accent">
                       <Store className="w-5 h-5" />
                     </div>
-                    <div>
-                      <h3 className="font-semibold text-sm text-foreground">{pos.nom}</h3>
+                    <div className="min-w-0">
+                      <h3 className="font-semibold text-sm text-foreground break-words">{pos.nom}</h3>
                       <div className="flex items-center gap-1 text-xs text-muted mt-0.5">
                         <MapPin className="w-3.5 h-3.5" />
                         <span>{pos.adresse || pos.ville}</span>
                       </div>
                     </div>
                   </div>
-                  <Badge variant={pos.statut === 'actif' ? 'success' : 'neutral'}>
+                  <Badge variant={pos.statut === 'actif' ? 'success' : 'neutral'} className="shrink-0">
                     {pos.statut === 'actif' ? 'Actif' : pos.statut === 'inactif' ? 'Inactif' : pos.statut}
                   </Badge>
                 </div>
@@ -180,7 +180,7 @@ async function loadData() {
                     <UserCheck className="w-3.5 h-3.5 text-success-soft-foreground" />
                     <span>Collecteur : <strong className="text-foreground">{pos.collecteur?.nom || 'Non attribué'}</strong></span>
                   </div>
-                  <span className="text-xs text-muted">ID #{pos.id.slice(0, 4)}</span>
+                  <span className="shrink-0 whitespace-nowrap text-xs text-muted">ID #{pos.id.slice(0, 4)}</span>
                 </div>
 
                 {/* Actions de l'administrateur : toujours visibles (y compris sur téléphone), avec libellé */}
@@ -209,11 +209,11 @@ async function loadData() {
                       }}
                     >
                       {togglingId === pos.id ? (
-                        <Loader2 className="w-4 h-4 mr-1.5 animate-spin" />
+                        <Loader2 className="w-4 h-4 animate-spin" />
                       ) : pos.statut === 'actif' ? (
-                        <PowerOff className="w-4 h-4 mr-1.5" />
+                        <PowerOff className="w-4 h-4" />
                       ) : (
-                        <Power className="w-4 h-4 mr-1.5" />
+                        <Power className="w-4 h-4" />
                       )}
                       {pos.statut === 'actif' ? 'Désactiver' : 'Activer'}
                     </WriteButton>

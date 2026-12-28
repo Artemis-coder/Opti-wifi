@@ -159,14 +159,14 @@ export function LicenseActivationModal({
         {canTrial ? (
           <div>
             <span className="block text-xs font-semibold text-muted mb-1.5">Type</span>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="btn-row">
               <Button
                 type="button"
                 size="sm"
                 variant={useTrial ? 'primary' : 'outline'}
                 onClick={() => setUseTrial(true)}
               >
-                <Gift className="w-4 h-4 mr-1.5" /> Essai gratuit
+                <Gift className="w-4 h-4" /> Essai gratuit
               </Button>
               <Button
                 type="button"
@@ -174,7 +174,7 @@ export function LicenseActivationModal({
                 variant={useTrial ? 'outline' : 'primary'}
                 onClick={() => setUseTrial(false)}
               >
-                <KeyRound className="w-4 h-4 mr-1.5" /> Licence payante
+                <KeyRound className="w-4 h-4" /> Licence payante
               </Button>
             </div>
             <p className="text-xs text-muted mt-2">
@@ -265,7 +265,7 @@ export function LicenseActivationModal({
             Annuler
           </Button>
           <Button type="button" onClick={handleSubmit} isLoading={submitting} disabled={!planId}>
-            {trial ? <Gift className="w-4 h-4 mr-1.5" /> : <KeyRound className="w-4 h-4 mr-1.5" />}
+            {trial ? <Gift className="w-4 h-4" /> : <KeyRound className="w-4 h-4" />}
             {trial ? "Activer l'essai" : 'Activer la licence'}
           </Button>
         </div>

@@ -267,7 +267,7 @@ export default function PlatformSubscriptionsPage() {
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
             <input
               type="search"
-              placeholder="Rechercher un client ou un forfait…"
+              placeholder="Client ou forfait…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="input input--primary w-full pl-10 pr-3"
@@ -430,11 +430,11 @@ export default function PlatformSubscriptionsPage() {
                         )}
                       </td>
                       <td className="px-4 py-3">
-                        <div className="flex items-center justify-end gap-1.5">
+                        <div className="flex items-center justify-end gap-1.5 max-md:flex-wrap">
                           <Button
                             size="sm"
                             variant={live && s.state !== 'expiring' ? 'outline' : 'primary'}
-                            className="whitespace-nowrap"
+                            className="sm:whitespace-nowrap"
                             onClick={() => setLicenseFor(s)}
                             disabled={busy}
                             icon={KeyRound}

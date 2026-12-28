@@ -173,7 +173,7 @@ export function TelegramBotConfigCard() {
         </p>
         <p className="flex items-start gap-2">
           <Link2 className="w-4 h-4 mt-0.5 text-muted" />
-          <span className="text-muted">Webhook :</span>
+          <span className="shrink-0 whitespace-nowrap text-muted">Webhook :</span>
           <span className={cn('font-semibold break-all', state.webhook.connectedHere ? 'text-success-soft-foreground' : 'text-foreground')}>
             {state.webhook.host ? (state.webhook.connectedHere ? `branché sur ce site (${state.webhook.host})` : state.webhook.host) : 'non branché'}
           </span>
@@ -194,7 +194,7 @@ export function TelegramBotConfigCard() {
           type={showToken ? 'text' : 'password'}
           autoComplete="off"
           spellCheck={false}
-          placeholder={src('TELEGRAM_BOT_TOKEN')?.configured ? 'Laisser vide pour garder le jeton actuel' : '123456789:ABCdef…'}
+          placeholder={src('TELEGRAM_BOT_TOKEN')?.configured ? 'Inchangé si vide' : '123456789:ABCdef…'}
           value={token}
           onChange={(e) => setToken(e.target.value)}
           helperText="Donné par @BotFather dans Telegram (/newbot ou /token). Vérifié auprès de Telegram avant l'enregistrement."
@@ -219,7 +219,7 @@ export function TelegramBotConfigCard() {
           </p>
           <SourceBadge s={src('TELEGRAM_WEBHOOK_SECRET')} onReset={() => reset('secret')} resetting={resetting} />
         </div>
-        <div role="radiogroup" aria-label="Secret du webhook" className="grid gap-2 sm:grid-cols-3">
+        <div role="radiogroup" aria-label="Secret du webhook" className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {(
             [
               { value: 'keep', label: secretConfigured ? 'Garder l’actuel' : 'Aucun (généré avec le jeton)' },
@@ -276,7 +276,7 @@ export function TelegramBotConfigCard() {
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row pt-1 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+      <div className="btn-row pt-1">
         <Button icon={Save} onClick={() => save(false)} isLoading={saving} className="w-full sm:w-auto">
           Enregistrer et brancher le webhook
         </Button>

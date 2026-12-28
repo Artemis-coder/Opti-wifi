@@ -36,6 +36,7 @@ import {
 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { UserAvatar } from '@/components/ui/UserAvatar';
+import { FitText } from '@/components/ui/FitText';
 import { Button, buttonClassName } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
@@ -251,7 +252,7 @@ export default function ClientDetailPage() {
               </button>
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="btn-row btn-row-auto">
             <WhatsAppRelanceButton
               client={{ ...(data.relance ?? {}), name: org.name, contact_name: org.contact_name, phone: org.phone }}
             />
@@ -420,37 +421,37 @@ export default function ClientDetailPage() {
           <div className="grid grid-cols-2 gap-3 sm:gap-4 text-center">
             <div className="p-3 bg-surface-secondary rounded-xl">
               <p className="text-2xl font-semibold text-foreground">
-                {formatNumber(org.user_count || 0)}
+                <FitText>{formatNumber(org.user_count || 0)}</FitText>
               </p>
               <p className="text-xs text-muted">Utilisateurs</p>
             </div>
             <div className="p-3 bg-surface-secondary rounded-xl">
               <p className="text-2xl font-semibold text-foreground">
-                {formatNumber(org.pos_count || 0)}
+                <FitText>{formatNumber(org.pos_count || 0)}</FitText>
               </p>
               <p className="text-xs text-muted">Points de vente</p>
             </div>
             <div className="p-3 bg-surface-secondary rounded-xl">
               <p className="text-2xl font-semibold text-foreground">
-                {formatNumber(org.ticket_allocated || 0)}
+                <FitText>{formatNumber(org.ticket_allocated || 0)}</FitText>
               </p>
               <p className="text-xs text-muted">Tickets alloués</p>
             </div>
             <div className="p-3 bg-surface-secondary rounded-xl">
               <p className="text-2xl font-semibold text-foreground">
-                {formatNumber(org.tickets_sold || 0)}
+                <FitText>{formatNumber(org.tickets_sold || 0)}</FitText>
               </p>
               <p className="text-xs text-muted">Tickets vendus</p>
             </div>
             <div className="p-3 bg-surface-secondary rounded-xl">
               <p className="text-2xl font-semibold text-foreground">
-                {formatCurrencyFCFA(org.revenue || 0)}
+                <FitText>{formatCurrencyFCFA(org.revenue || 0)}</FitText>
               </p>
               <p className="text-xs text-muted">CA généré</p>
             </div>
             <div className="p-3 bg-surface-secondary rounded-xl">
                 <p className="text-2xl font-semibold text-foreground">
-                {formatNumber(org.collection_count || 0)}
+                <FitText>{formatNumber(org.collection_count || 0)}</FitText>
               </p>
               <p className="text-xs text-muted">Collectes</p>
             </div>

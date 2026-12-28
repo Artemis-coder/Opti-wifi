@@ -342,7 +342,7 @@ function PlatformClientsContent() {
           <Search className="w-4 h-4 absolute left-3 top-2.5 text-muted" />
           <input
             type="text"
-            placeholder="Rechercher par nom, email, téléphone..."
+            placeholder="Nom, e-mail, téléphone…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="input input--primary w-full pl-10 pr-3"
@@ -409,33 +409,20 @@ function PlatformClientsContent() {
       ) : (
         <Card className="p-0 overflow-hidden">
           <ResponsiveTable>
-            {/* Largeur fixe pour les colonnes courtes ; client, email, responsable et offre se
-                partagent le reste et sont coupés (« … », texte complet au survol) :
-                tout tient dans la largeur de l'écran, une ligne par cellule. */}
-            <table className="w-full min-w-[920px] table-fixed text-left text-xs whitespace-nowrap">
-              <colgroup>
-                <col />
-                <col className="w-[134px]" />
-                <col />
-                <col />
-                <col />
-                <col className="w-[100px]" />
-                <col className="w-[124px]" />
-                <col className="w-[80px]" />
-                <col className="w-[84px]" />
-                <col className="w-[108px]" />
-              </colgroup>
+            {/* Largeurs réglées par TableFitter : statuts et boutons entiers, textes longs coupés
+                (« … », texte complet au survol). Date de création : grands écrans et mobile. */}
+            <table className="w-full text-left text-xs whitespace-nowrap">
               <thead className="bg-default text-muted font-semibold">
                 <tr>
-                  <th className="px-2.5 py-3 truncate">Client</th>
-                  <th className="px-2.5 py-3 truncate">WhatsApp</th>
-                  <th className="px-2.5 py-3 truncate">Email</th>
-                  <th className="px-2.5 py-3 truncate">Responsable</th>
-                  <th className="px-2.5 py-3 truncate">Offre</th>
-                  <th className="px-2.5 py-3 truncate">Statut</th>
-                  <th className="px-2.5 py-3 truncate">Statut de l&apos;offre</th>
-                  <th className="px-2.5 py-3 truncate">Création</th>
-                  <th className="px-2.5 py-3 truncate">Expiration</th>
+                  <th className="px-2.5 py-3">Client</th>
+                  <th className="px-2.5 py-3">WhatsApp</th>
+                  <th className="px-2.5 py-3">Email</th>
+                  <th className="px-2.5 py-3">Responsable</th>
+                  <th className="px-2.5 py-3">Offre</th>
+                  <th className="px-2.5 py-3">Statut</th>
+                  <th className="px-2.5 py-3">Statut de l&apos;offre</th>
+                  <th className="px-2.5 py-3 md:max-2xl:hidden">Création</th>
+                  <th className="px-2.5 py-3">Expiration</th>
                   <th className="px-2.5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
@@ -497,7 +484,7 @@ function PlatformClientsContent() {
                       <td className="px-2.5 py-3">
                         {offerBadge(client.offer_status)}
                       </td>
-                      <td className="px-2.5 py-3 text-muted tabular-nums">
+                      <td className="px-2.5 py-3 text-muted tabular-nums md:max-2xl:hidden">
                         {shortDate(client.created_at)}
                       </td>
                       <td className="px-2.5 py-3 text-muted tabular-nums">

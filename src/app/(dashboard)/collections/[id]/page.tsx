@@ -393,7 +393,7 @@ export default function CollectionDetailPage() {
                       {item.ticket_type?.nom || `Type ${item.ticket_type_id.slice(0, 8)}`}
                     </span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 text-center">
+                  <div className="grid grid-cols-[1fr_1fr_1.35fr] gap-1.5 text-center [&>*]:min-w-0 [&>*]:px-1">
                     <div className="p-2 rounded-xl bg-surface-secondary">
                       <p className="text-[9px] font-semibold text-muted">Stock début</p>
                       <p className="text-xs font-semibold text-foreground mt-0.5">
@@ -408,7 +408,7 @@ export default function CollectionDetailPage() {
                     </div>
                     <div className="p-2 rounded-xl bg-surface-secondary">
                       <p className="text-[9px] font-semibold text-muted">Prix unit.</p>
-                      <p className="text-xs font-semibold text-foreground mt-0.5">
+                      <p className="whitespace-nowrap text-xs font-semibold text-foreground mt-0.5">
                         {formatCurrencyFCFA(item.prix_unitaire)}
                       </p>
                     </div>

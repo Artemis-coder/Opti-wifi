@@ -137,7 +137,7 @@ export default function PlatformRegistrationsPage() {
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
-        <div className="flex gap-2">
+        <div className="btn-row btn-row-auto">
           <Button size="sm" variant={tab === 'pending_approval' ? 'primary' : 'outline'} onClick={() => { setLoading(true); setTab('pending_approval'); }}>
             En attente de validation
           </Button>
@@ -149,7 +149,7 @@ export default function PlatformRegistrationsPage() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
           <input
             type="text"
-            placeholder="Nom, contact, email, téléphone..."
+            placeholder="Nom, e-mail, téléphone…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="input input--primary w-full pl-10 pr-3"
@@ -204,7 +204,7 @@ export default function PlatformRegistrationsPage() {
                         <Badge variant={st.variant} className="text-xs">{st.label}</Badge>
                       </td>
                       <td className="px-4 py-3">
-                        <div className="flex gap-1.5 justify-end">
+                        <div className="flex gap-1.5 justify-end max-md:flex-wrap">
                           {r.status === 'pending_approval' && (
                             <>
                               <Button

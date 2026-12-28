@@ -202,7 +202,7 @@ export default function DeletionRequestsPage() {
                         ? 'Le client a confirmé avoir téléchargé ses données (ou y renoncer).'
                         : 'Le client n’a pas confirmé avoir téléchargé ses données.'}
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-2">
+                    <div className="flex flex-col sm:flex-row gap-2 [&>*]:w-full sm:[&>*]:w-auto">
                       <a
                         href={`/api/platform/deletion-requests/${r.id}/export`}
                         className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl border border-border text-sm font-semibold text-foreground hover:bg-surface-secondary"
@@ -260,8 +260,8 @@ export default function DeletionRequestsPage() {
               placeholder={approving.organization_name}
               autoComplete="off"
             />
-            <Input label="Note (facultatif)" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ex. : demande vérifiée par téléphone" />
-            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row justify-end">
+            <Input label="Note (facultatif)" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ex. : vérifiée par téléphone" />
+            <div className="btn-row btn-row-auto justify-end">
               <Button variant="outline" onClick={closeModals}>
                 Annuler
               </Button>
@@ -280,8 +280,8 @@ export default function DeletionRequestsPage() {
             <p className="text-sm text-muted">
               L’espace « {rejecting.organization_name} » est conservé. Le client reçoit le motif par notification et par e-mail.
             </p>
-            <Input label="Motif du refus" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ex. : facture impayée à régler avant la suppression" />
-            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row justify-end">
+            <Input label="Motif du refus" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ex. : facture impayée" />
+            <div className="btn-row btn-row-auto justify-end">
               <Button variant="outline" onClick={closeModals}>
                 Annuler
               </Button>

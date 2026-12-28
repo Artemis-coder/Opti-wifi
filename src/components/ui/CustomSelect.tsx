@@ -54,7 +54,7 @@ export function CustomSelect({
   triggerClassName,
   title,
   searchable,
-  searchPlaceholder = 'Rechercher une option...',
+  searchPlaceholder = 'Rechercher…',
   size = 'md',
   leadingIcon,
   id,

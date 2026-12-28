@@ -263,7 +263,7 @@ interface CreateFormState {
           <Search className="w-4 h-4 absolute left-3 top-2.5 text-muted" />
           <input
             type="text"
-            placeholder="Rechercher par nom ou email..."
+            placeholder="Nom ou e-mail…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="input input--primary w-full pl-10 pr-3"
@@ -502,7 +502,7 @@ interface CreateFormState {
                )}
              </div>
            </div>
-           <div className="flex gap-2 pt-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+           <div className="btn-row pt-2">
              <Button variant="secondary" onClick={() => setShowCreateModal(false)} disabled={creating}>
                Annuler
              </Button>
@@ -556,7 +556,7 @@ interface CreateFormState {
                )}
              </div>
            </div>
-           <div className="flex gap-2 pt-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+           <div className="btn-row pt-2">
              <Button variant="secondary" onClick={() => setChangeRoleUser(null)} disabled={savingRole}>
                Annuler
              </Button>

@@ -32,6 +32,36 @@ function PosTooltip({ active, payload }: { active?: boolean; payload?: { payload
   );
 }
 
+/** Nom du point de vente sous sa barre : deux lignes au plus, coupées à la largeur de la barre (nom complet au toucher). */
+function PosTick({ x = 0, y = 0, width = 0, visibleTicksCount = 1, payload }: { x?: number; y?: number; width?: number; visibleTicksCount?: number; payload?: { value: string } }) {
+  const max = Math.max(3, Math.floor(width / Math.max(1, visibleTicksCount) / 6.4));
+  const lines: string[] = [];
+  let left = (payload?.value ?? '').trim();
+  while (left && lines.length < 2) {
+    if (left.length <= max) {
+      lines.push(left);
+      break;
+    }
+    const space = left.lastIndexOf(' ', max);
+    if (lines.length === 0 && space > 0) {
+      lines.push(left.slice(0, space));
+      left = left.slice(space + 1);
+    } else {
+      lines.push(`${left.slice(0, max - 1).trimEnd()}…`);
+      break;
+    }
+  }
+  return (
+    <text x={x} y={y} textAnchor="middle" fontSize={11} fill="#64748b">
+      {lines.map((line, i) => (
+        <tspan key={i} x={x} dy={i === 0 ? 10 : 13}>
+          {line}
+        </tspan>
+      ))}
+    </text>
+  );
+}
+
 export function PosSalesChart({ data }: { data: ClientDashboard['by_pos'] }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
@@ -51,8 +81,8 @@ export function PosSalesChart({ data }: { data: ClientDashboard['by_pos'] }) {
           axisLine={false}
           tickLine={false}
           interval={0}
-          tick={{ fontSize: 11, fill: '#64748b' }}
-          tickFormatter={(v: string) => (v.length > 11 ? `${v.slice(0, 10)}…` : v)}
+          height={34}
+          tick={<PosTick />}
         />
         <Tooltip cursor={{ fill: 'rgba(100,116,139,0.08)' }} content={<PosTooltip />} />
         <Bar dataKey="revenue" radius={[6, 6, 0, 0]} maxBarSize={72}>

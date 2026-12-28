@@ -377,18 +377,20 @@ export default function PaymentMethodsPage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 flex-wrap sm:flex-nowrap sm:justify-end">
-                    <Button variant="ghost" size="sm" aria-label="Monter" disabled={i === 0 || !!busyId} onClick={() => move(i, -1)}>
+                    <Button variant="ghost" size="sm" isIconOnly aria-label="Monter" disabled={i === 0 || !!busyId} onClick={() => move(i, -1)}>
                       <ArrowUp className="w-4 h-4" />
                     </Button>
                     <Button
                       variant="ghost"
                       size="sm"
+                      isIconOnly
                       aria-label="Descendre"
                       disabled={i === methods.length - 1 || !!busyId}
                       onClick={() => move(i, 1)}
                         >
                       <ArrowDown className="w-4 h-4" />
                     </Button>
+                    <div className="btn-row btn-row-auto max-sm:order-1 max-sm:w-full sm:flex-nowrap sm:shrink-0">
                     <Button
                       variant="outline"
                       size="sm"
@@ -401,7 +403,8 @@ export default function PaymentMethodsPage() {
                     <Button variant="outline" size="sm" onClick={() => openModal(m)}>
                       <Pencil className="w-4 h-4" /> Modifier
                     </Button>
-                    <Button variant="ghost" size="sm" aria-label={`Supprimer ${m.name}`} disabled={busyId === m.id} onClick={() => remove(m)}>
+                    </div>
+                    <Button variant="ghost" size="sm" isIconOnly className="max-sm:ml-auto" aria-label={`Supprimer ${m.name}`} disabled={busyId === m.id} onClick={() => remove(m)}>
                       <Trash2 className="w-4 h-4 text-danger" />
                     </Button>
                   </div>
@@ -418,7 +421,7 @@ export default function PaymentMethodsPage() {
         title={editing ? 'Modifier le moyen de paiement' : 'Nouveau moyen de paiement'}
         className="md:max-w-4xl"
                         >
-        <form onSubmit={save} className="grid gap-3 sm:gap-4 md:grid-cols-[1fr_20rem]">
+        <form onSubmit={save} className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="space-y-4">
             <ImageField
               label="QR code de paiement *"
@@ -553,7 +556,7 @@ export default function PaymentMethodsPage() {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row md:col-span-2 sm:justify-end">
+          <div className="btn-row btn-row-auto justify-end md:col-span-2">
             <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>
               Annuler
             </Button>

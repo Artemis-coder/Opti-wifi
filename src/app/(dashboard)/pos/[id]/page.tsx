@@ -288,13 +288,12 @@ function PosDetailContent() {
             <span className="truncate">{pos.nom}</span>
           </h1>
         </div>
-        <div className="flex items-center gap-2 self-stretch sm:self-auto">
+        <div className="btn-row btn-row-auto self-stretch sm:self-auto">
           {isAdmin && (
             <WriteButton
               variant="danger-soft"
               size="sm"
               onClick={() => setIsResetModalOpen(true)}
-              className="flex-1 sm:flex-initial"
               title="Vider les données de ce POS"
             >
               <Trash2 className="w-4 h-4 shrink-0" />
@@ -305,7 +304,6 @@ function PosDetailContent() {
             <WriteButton
               size="sm"
               onClick={() => setIsEditModalOpen(true)}
-              className="flex-1 sm:flex-initial"
             >
               <Edit className="w-4 h-4 shrink-0" /> <span>Modifier</span>
             </WriteButton>
@@ -313,7 +311,7 @@ function PosDetailContent() {
             pos.statut === 'actif' && (
               <Link
                 href={`/collections/new?pos=${pos.id}`}
-                className={buttonClassName({ size: 'sm', className: 'flex-1 sm:flex-initial'})}
+                className={buttonClassName({ size: 'sm' })}
             >
                 <Receipt className="w-4 h-4 shrink-0" /> <span>Collecter</span>
               </Link>
@@ -389,7 +387,7 @@ function PosDetailContent() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 pt-2">
           <div className="flex items-center gap-2 text-sm">
             <UserCheck className="w-4 h-4 text-muted" />
-            <span className="text-muted">Collecteur :</span>
+            <span className="shrink-0 whitespace-nowrap text-muted">Collecteur :</span>
             <strong className="text-foreground">
               {pos.collecteur?.nom || 'Non attribué'}
             </strong>
@@ -470,7 +468,7 @@ function PosDetailContent() {
             Suivi des Allocations de Tickets
           </h2>
           {allocationSummary.length > 0 && (
-            <span className="text-xs text-muted font-medium">
+            <span className="shrink-0 whitespace-nowrap text-xs text-muted font-medium">
               {allocationSummary.length} {allocationSummary.length > 1 ? 'types' : 'type'}
             </span>
           )}
@@ -660,7 +658,7 @@ function PosDetailContent() {
             Historique des Allocations
           </h2>
           {allocations.length > 0 && (
-            <span className="text-xs text-muted font-medium">
+            <span className="shrink-0 whitespace-nowrap text-xs text-muted font-medium">
               {allocations.length} {allocations.length > 1 ? 'entrées' : 'entrée'}
             </span>
           )}
@@ -695,13 +693,13 @@ function PosDetailContent() {
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5 text-muted" />
-                          {formatDateFR(a.created_at)}
+                          <span className="truncate">{formatDateFR(a.created_at)}</span>
                         </div>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1">
                           <Ticket className="w-3.5 h-3.5 text-success-soft-foreground" />
-                          {getTicketTypeName(a.ticket_type_id)}
+                          <span className="truncate">{getTicketTypeName(a.ticket_type_id)}</span>
                         </div>
                       </td>
                       <td className="px-4 py-3 text-right text-foreground">{a.quantite}</td>
@@ -711,7 +709,7 @@ function PosDetailContent() {
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1">
                           <User className="w-3.5 h-3.5 text-muted" />
-                          {getAllocatorName(a.alloue_par)}
+                          <span className="truncate">{getAllocatorName(a.alloue_par)}</span>
                         </div>
                       </td>
                       <td className="px-4 py-3 text-muted">{a.notes || '—'}</td>
@@ -791,7 +789,7 @@ function PosDetailContent() {
                     <div className="space-y-1 text-xs pt-1.5 border-t border-border">
                       <div className="flex items-center justify-between text-muted text-xs">
                         <span className="flex items-center gap-1">
-                          <User className="w-3 h-3 text-muted" /> Alloué par :
+                          <User className="w-3 h-3 text-muted" /> <span className="whitespace-nowrap">Alloué par :</span>
                         </span>
                         <strong className="text-foreground font-semibold">
                           {getAllocatorName(a.alloue_par)}
@@ -819,7 +817,7 @@ function PosDetailContent() {
             Historique des Collectes
           </h2>
           {collections.length > 0 && (
-            <span className="text-xs text-muted font-medium">
+            <span className="shrink-0 whitespace-nowrap text-xs text-muted font-medium">
               {collections.length} {collections.length > 1 ? 'collectes' : 'collecte'}
             </span>
           )}
@@ -894,7 +892,7 @@ function PosDetailContent() {
                     </Badge>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 p-2 rounded-xl bg-surface border border-border">
+                  <div className="flex flex-wrap justify-between gap-2 p-2 rounded-xl bg-surface border border-border">
                     <div>
                       <span className="text-xs font-semibold text-muted block">Attendu</span>
                       <span className="text-xs font-semibold text-muted">

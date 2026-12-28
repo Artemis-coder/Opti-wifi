@@ -118,7 +118,7 @@ export default function LicenseRequestsPage() {
         </p>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {TABS.map((t) => (
           <Button key={t.value} size="sm" variant={tab === t.value ? 'primary' : 'outline'} onClick={() => { if (t.value !== tab) { setLoading(true); setTab(t.value); } }}>
             {t.label}
@@ -165,7 +165,8 @@ export default function LicenseRequestsPage() {
                         {r.plan_name || 'Forfait actuel'} · {r.duration_months} mois
                       </p>
                       {(r.payment_method_name || r.payment_reference) && (
-                        <p className="mt-1 text-foreground">
+                        <p className="mt-1 text-foreground md:whitespace-normal md:wrap-anywhere">
+                          {/* Référence à contrôler avant d'approuver : toujours visible en entier */}
                           Payé par <strong>{r.payment_method_name || 'moyen supprimé'}</strong>
                           {r.payment_reference && <> · réf. <span className="font-mono">{r.payment_reference}</span></>}
                         </p>
@@ -185,7 +186,7 @@ export default function LicenseRequestsPage() {
                     <td className="px-4 py-3 text-muted">{formatDateFR(r.created_at)}</td>
                     <td className="px-4 py-3">
                       {tab === 'pending' ? (
-                        <div className="flex gap-1.5 justify-end">
+                        <div className="flex gap-1.5 justify-end max-md:flex-wrap">
                           <Button size="sm" onClick={() => setApproving(r)}>
                             <CheckCircle className="w-3.5 h-3.5" /> Approuver
                           </Button>

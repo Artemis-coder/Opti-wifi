@@ -114,8 +114,8 @@ function ComponentCard({ c, history }: { c: SystemComponent; history: HealthSnap
   const Icon = ICONS[c.id] ?? Activity;
   return (
     <Card className="flex flex-col gap-4 hover:shadow-xs">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+        <div className="flex min-w-0 flex-1 basis-40 items-center gap-3">
           <span
             className={cn(
               'w-10 h-10 rounded-lg flex items-center justify-center shrink-0',
@@ -326,7 +326,7 @@ export default function SystemStatusPage() {
                       {SOURCE_LABEL[e.source] || e.source}
                     </span>
                     <span className="min-w-0">
-                      {e.route && <span className="font-mono text-xs text-muted mr-2">{e.route}</span>}
+                      {e.route && <span className="font-mono text-xs text-muted mr-2 wrap-anywhere">{e.route}</span>}
                       <span className="text-foreground break-words">{e.message}</span>
                     </span>
                   </li>

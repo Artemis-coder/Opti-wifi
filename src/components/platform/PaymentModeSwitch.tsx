@@ -115,7 +115,7 @@ export function PaymentModeSwitch() {
         </div>
       ) : (
         <>
-          <div role="radiogroup" aria-label="Mode de paiement" className="grid gap-3 sm:grid-cols-2">
+          <div role="radiogroup" aria-label="Mode de paiement" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {OPTIONS.map((o) => {
               const active = state.mode === o.value;
               const Icon = o.icon;

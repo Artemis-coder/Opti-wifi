@@ -169,9 +169,9 @@ export function PosAccountDashboard() {
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-semibold text-foreground">{formatDateOnlyFR(c.date)}</span>
                       {c.collector && <span className="block text-xs text-muted truncate">Par {c.collector}</span>}
-                      <span className="block text-xs text-muted">Commission {money(c.commission)}</span>
+                      <span className="block text-xs text-muted">Commission <span className="whitespace-nowrap">{money(c.commission)}</span></span>
                     </span>
-                    <span className="text-right">
+                    <span className="shrink-0 whitespace-nowrap text-right">
                       <span className="block text-sm font-semibold tabular-nums text-foreground">{money(c.collected)}</span>
                       <span
                         className={cn(

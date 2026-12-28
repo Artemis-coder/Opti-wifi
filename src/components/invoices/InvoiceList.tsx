@@ -74,8 +74,10 @@ export function InvoiceList() {
                     {inv.invoice_number} · {shortDate(inv.issued_at)}
                     {inv.payment_method ? ` · ${inv.payment_method}` : ''}
                   </span>
+                  {/* Téléphone : montant sous le forfait, pour laisser la place au nom */}
+                  <span className="mt-0.5 block text-sm font-semibold text-foreground tabular-nums sm:hidden">{formatCurrencyFCFA(inv.amount)}</span>
                 </span>
-                <span className="text-sm font-semibold text-foreground tabular-nums whitespace-nowrap">
+                <span className="hidden text-sm font-semibold text-foreground tabular-nums whitespace-nowrap sm:block">
                   {formatCurrencyFCFA(inv.amount)}
                 </span>
                 <ChevronRight className="w-4 h-4 shrink-0 text-muted" />

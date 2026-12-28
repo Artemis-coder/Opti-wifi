@@ -268,7 +268,7 @@ function UsersContent() {
       {limits?.plan && (
         <Card className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               <p className="text-sm text-muted">Votre forfait</p>
               <Badge variant="info">{limits.plan.name}</Badge>
             </div>
@@ -326,7 +326,7 @@ function UsersContent() {
       )}
 
       {/* Équipe / accès points de vente : chacun géré séparément */}
-      <div role="tablist" aria-label="Type de comptes" className="grid grid-cols-2 gap-2 sm:flex">
+      <div role="tablist" aria-label="Type de comptes" className="flex flex-wrap gap-2 [&>*]:flex-auto sm:[&>*]:flex-initial">
         {(
           [
             { value: 'equipe', label: 'Équipe', icon: Users, count: teamMembers.length },
@@ -343,7 +343,7 @@ function UsersContent() {
               aria-selected={active}
               onClick={() => selectFilter(t.value)}
               className={cn(
-                'inline-flex min-w-0 items-center justify-center gap-2 h-10 px-3 sm:px-4 rounded-xl text-sm font-semibold border transition',
+                'inline-flex min-w-0 items-center justify-center gap-2 whitespace-nowrap h-10 px-3 sm:px-4 rounded-xl text-sm font-semibold border transition',
                 active
                   ? 'bg-foreground text-background border-border'
                   : 'bg-surface text-muted border-border hover:bg-surface-secondary hover:text-foreground',
@@ -402,7 +402,7 @@ function UsersContent() {
                 <div className="flex flex-wrap-reverse items-start justify-between gap-2">
                   <div className="flex items-center gap-3 min-w-[12rem] flex-1">
                     <UserAvatar name={u.nom} email={u.email} size="md" danger={u.is_active === false} className="shrink-0" />
-                    <div>
+                    <div className="min-w-0 wrap-anywhere">
                       <h3 className="font-semibold text-sm text-foreground">{u.nom}</h3>
                       <div className="flex items-center gap-1 text-xs text-muted mt-0.5">
                         <Mail className="w-3 h-3" />

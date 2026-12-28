@@ -56,21 +56,25 @@ export function StatTile({ label, value, icon: Icon, accent = 'slate', alert, hi
   const fits = isAmount || typeof value === 'number' || (typeof value === 'string' && /^[\s\d+\-−.,%•/]+[A-Za-z%]{0,6}$/.test(value.trim()));
   const body = (
     <>
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-1">
-          <p className="text-sm text-muted">{label}</p>
-          {isAmount && <AmountsToggle size="sm" className="-my-1" />}
-        </div>
+      {/* Tuile étroite (petit téléphone) : libellé et icône un peu plus petits ; l'œil suit le texte, jamais sur l'icône */}
+      <div className="@container">
+        <div className="flex items-start justify-between gap-2 @max-[8.5rem]:gap-1">
+        <p className="min-w-0 hyphens-auto break-words text-sm text-muted @max-[8.5rem]:text-xs">
+          {label}
+          {isAmount && <AmountsToggle size="sm" className="-my-1.5 align-middle" />}
+        </p>
         {Icon && (
-          <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg', alert ? ICON_TONE.red : ICON_TONE[accent])}>
+          <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg @max-[8.5rem]:size-7 @max-[7rem]:hidden', alert ? ICON_TONE.red : ICON_TONE[accent])}>
             <Icon className="size-4" />
           </span>
         )}
+        </div>
       </div>
       <div
         className={cn(
-          'min-w-0 text-2xl font-bold tabular-nums tracking-tight',
-          !fits && 'break-words',
+          'min-w-0 font-bold tabular-nums tracking-tight',
+          // Nom ou texte (pas un chiffre) : plus petit sur téléphone pour rester lisible
+          fits ? 'text-2xl' : 'break-words text-lg sm:text-2xl',
           alert ? 'text-danger' : 'text-foreground'
         )}
       >

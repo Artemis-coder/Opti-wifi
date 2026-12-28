@@ -183,12 +183,12 @@ export default function AllocationsPage() {
 
         {/* Action Buttons */}
         {!isPosAccount && (
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Link href="/allocations/exchange" className={buttonClassName({ variant: 'outline', size: 'sm', className: 'flex-1 sm:flex-initial'})}>
+        <div className="btn-row btn-row-auto w-full sm:w-auto">
+          <Link href="/allocations/exchange" className={buttonClassName({ variant: 'outline' })}>
             <Repeat className="size-4" />
             <span>Échange de tickets</span>
           </Link>
-          <AddButton what="une allocation" tour="add:allocation" href="/allocations/new" className="flex-1 sm:flex-initial" />
+          <AddButton what="une allocation" tour="add:allocation" href="/allocations/new" className="w-auto" />
         </div>
         )}
       </div>
@@ -231,7 +231,7 @@ export default function AllocationsPage() {
               ]}
               placeholder="Tous les points de vente"
               title="Filtrer par Point de Vente"
-              searchPlaceholder="Rechercher par nom ou ville..."
+              searchPlaceholder="Nom ou ville…"
               leadingIcon={<Store className="w-4 h-4 text-success-soft-foreground" />}
             />
           </div>
@@ -242,7 +242,7 @@ export default function AllocationsPage() {
               Rechercher
             </label>
             <Input
-              placeholder="Rechercher par ticket, POS, utilisateur..."
+              placeholder="Ticket, point de vente…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               rightElement={<Search className="w-4 h-4 text-muted" />}
@@ -437,7 +437,7 @@ export default function AllocationsPage() {
                         </div>
 
                         {/* Inset Numbers: Quantité & Valeur */}
-                        <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-surface-secondary text-xs">
+                        <div className="flex flex-wrap justify-between gap-2 p-2.5 rounded-xl bg-surface-secondary text-xs">
                           <div>
                             <span className="text-xs font-semibold text-muted block">
                               Quantité
@@ -454,7 +454,7 @@ export default function AllocationsPage() {
                               {isReturn ? `-${alloc.quantite}` : `+${alloc.quantite}`} tickets
                             </span>
                           </div>
-                          <div className="text-right">
+                          <div className="ml-auto text-right">
                             <span className="text-xs font-semibold text-muted block">
                               Valeur Totale
                             </span>
@@ -462,7 +462,7 @@ export default function AllocationsPage() {
                               {formatCurrencyFCFA(totalPrice)}
                             </span>
                           </div>
-                          <div className="col-span-2 pt-1 border-t border-border flex items-center justify-between text-xs text-muted">
+                          <div className="w-full pt-1 border-t border-border flex items-center justify-between text-xs text-muted">
                             <span className="flex items-center gap-1 truncate">
                               <User className="w-3 h-3 text-muted shrink-0" />
                               <span className="truncate">Par : {getAllocatorName(alloc.alloue_par)}</span>

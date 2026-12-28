@@ -143,7 +143,7 @@ export function LoginHistorySection() {
                         </a>
                       )}
                       {e.ip && (
-                        <span className="inline-flex items-center gap-1 tabular-nums">
+                        <span className="inline-flex min-w-0 items-center gap-1 tabular-nums wrap-anywhere">
                           <Globe className="w-3 h-3 shrink-0" /> IP {e.ip}
                         </span>
                       )}

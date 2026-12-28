@@ -19,6 +19,8 @@ import { cn } from '@/lib/utils/cn';
 import { formatAmountShort } from '@/lib/utils/format';
 
 const money = formatAmountShort;
+/** Axe des montants : « 750 k », « 2,3 M » (tient sur une ligne, même sur téléphone) */
+const compact = new Intl.NumberFormat('fr-FR', { notation: 'compact', maximumFractionDigits: 1 });
 
 /** « 2026-10 » → « oct. 26 » (axe) ou « octobre 2026 » (texte) */
 function monthText(month: string, style: 'short' | 'long'): string {
@@ -71,9 +73,12 @@ function TagLabel(props: { x?: number | string; y?: number | string; width?: num
   const point = points[index];
   if (!point?.tag) return null;
   const cx = Number(x) + Number(width) / 2;
+  // Barres serrées (téléphone) : la flèche seule, le mois et le montant sont écrits sous le graphique
+  const narrow = Number(width) < 44 && points.length > 6;
+  const arrow = point.tag === 'peak' ? '▲' : '▼';
   return (
     <text x={cx} y={Number(y) - 8} textAnchor="middle" className="fill-muted" fontSize={11} fontWeight={700}>
-      {point.tag === 'peak' ? '▲ Pic' : '▼ Plus bas'}
+      {narrow ? arrow : `${arrow} ${point.tag === 'peak' ? 'Pic' : 'Plus bas'}`}
     </text>
   );
 }
@@ -108,9 +113,9 @@ export function CommissionsChart({ months }: { months: { month: string; total: n
       <YAxis
         axisLine={false}
         tickLine={false}
-        width={72}
+        width={48}
         tick={{ fontSize: 11, fill: '#64748b' }}
-        tickFormatter={(v: number) => money(v)}
+        tickFormatter={(v: number) => (money(v).includes('•') ? '•••' : compact.format(v))}
       />
     ),
     grid: <CartesianGrid vertical={false} stroke="currentColor" className="text-muted" strokeDasharray="3 3" />,
@@ -194,7 +199,7 @@ export function CommissionsChart({ months }: { months: { month: string; total: n
             <ArrowUp className="w-4 h-4 text-muted" />
             <span className="text-muted">Pic :</span>
             <span className="inline-block font-semibold text-foreground first-letter:">{monthText(peak.month, 'long')}</span>
-            <span className="ml-auto font-semibold tabular-nums text-foreground">{money(peak.total)}</span>
+            <span className="ml-auto whitespace-nowrap font-semibold tabular-nums text-foreground">{money(peak.total)}</span>
           </p>
         )}
         {low && (

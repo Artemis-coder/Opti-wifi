@@ -134,7 +134,7 @@ export default function PaymentDetailPage() {
     <div className="space-y-5 max-w-2xl mx-auto">
       {back}
       <Card className="space-y-5">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-xl font-semibold tracking-tight text-foreground">Détail du paiement</h1>
             <p className="text-2xl font-semibold tabular-nums text-foreground mt-2">{amount}</p>
@@ -147,8 +147,8 @@ export default function PaymentDetailPage() {
         <dl className="divide-y divide-separator border-t border-border">
           {rows.map((r) => (
             <div key={r.label} className="flex items-start justify-between gap-4 py-3 text-sm">
-              <dt className="text-muted">{r.label}</dt>
-              <dd className="font-medium text-foreground text-right break-all">{r.value}</dd>
+              <dt className="shrink-0 max-w-[45%] text-muted">{r.label}</dt>
+              <dd className="font-medium text-foreground min-w-0 text-right wrap-anywhere">{r.value}</dd>
             </div>
           ))}
         </dl>

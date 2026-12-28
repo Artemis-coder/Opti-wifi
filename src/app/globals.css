@@ -123,6 +123,11 @@
     }
   }
 
+  /* Icônes : jamais écrasées par un texte long placé à côté */
+  svg.lucide {
+    flex-shrink: 0;
+  }
+
   /* 48dp minimum touch target (Material accessibility guideline). */
   .tap-target {
     min-height: 48px;
@@ -165,6 +170,27 @@
 
 @layer components {
 
+  /* Rangée de boutons d'action : côte à côte s'ils tiennent, sinon l'un sous l'autre en pleine
+     largeur. Le libellé reste sur une ligne et ne sort jamais du bouton. */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .btn-row > * {
+    flex: 1 1 auto;
+    width: max-content;
+    min-width: min(7rem, 100%);
+    max-width: 100%;
+  }
+  /* À partir de 640 px, boutons à leur largeur naturelle */
+  @media (min-width: 640px) {
+    .btn-row-auto > * {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+  }
+
   /* Tableaux ajustés à l'écran (TableFitter, à partir de 768 px) : une ligne par cellule,
      texte trop long coupé par « … » (texte complet au survol). */
   @media (min-width: 768px) {
@@ -173,6 +199,27 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    /* Pas de transition : TableFitter mesure juste après avoir changé les marges */
+    .fit-table,
+    .fit-table :where(th, td) {
+      transition: none !important;
+    }
+    .fit-table.fit-tight th,
+    .fit-table.fit-tight td {
+      padding-inline: 0.5rem !important; /* passe devant les classes px-* des cellules */
+    }
+    .fit-table.fit-tight th {
+      white-space: normal !important;
+      text-overflow: clip;
+      vertical-align: bottom;
+    }
+    .fit-table.fit-measure th {
+      font-size: 0 !important;
+      letter-spacing: 0 !important;
+    }
+    .fit-table.fit-tight td .chip {
+      flex-shrink: 0;
     }
     .fit-table td :where(div, p, a, span) {
       min-width: 0;
@@ -198,13 +245,15 @@
     .responsive-table td { display: block; width: 100%; }
     .responsive-table thead { display: none; }
     .responsive-table tbody { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.75rem; }
-    .responsive-table tbody tr {
+    /* Ligne de total : une dernière carte, avec le nom de chaque colonne */
+    .responsive-table tfoot { display: block; padding: 0 0.75rem 0.75rem; background: transparent !important; }
+    .responsive-table :is(tbody, tfoot) tr {
       border-radius: var(--radius-xl);
       padding: 0.5rem 0.875rem;
       background: var(--surface);
       box-shadow: var(--surface-shadow);
     }
-    .responsive-table tbody td {
+    .responsive-table :is(tbody, tfoot) td {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -218,8 +267,8 @@
       min-width: 0;
       overflow-wrap: anywhere;
     }
-    .responsive-table tbody td:last-child { border-bottom: 0 !important; }
-    .responsive-table tbody td::before {
+    .responsive-table :is(tbody, tfoot) td:last-child { border-bottom: 0 !important; }
+    .responsive-table :is(tbody, tfoot) td::before {
       content: attr(data-label);
       flex-shrink: 0;
       max-width: 45%;
@@ -229,9 +278,9 @@
       color: var(--muted);
       margin-right: auto;
     }
-    .responsive-table tbody td > * { min-width: 0; }
+    .responsive-table :is(tbody, tfoot) td > * { min-width: 0; }
     /* Boutons d'action assez grands pour le doigt (44 px recommandés) */
-    .responsive-table tbody td button:not(:has(> span:only-child:not(:empty))) {
+    .responsive-table :is(tbody, tfoot) td button:not(:has(> span:only-child:not(:empty))) {
       min-width: 2.5rem;
       min-height: 2.5rem;
       display: inline-flex;
@@ -239,13 +288,16 @@
       justify-content: center;
     }
     /* Première colonne = titre de la carte */
-    .responsive-table tbody td:first-child { display: block; text-align: left; font-size: 0.875rem; }
-    .responsive-table tbody td:first-child::before { display: none; }
+    .responsive-table :is(tbody, tfoot) td:first-child { display: block; text-align: left; font-size: 0.875rem; }
+    .responsive-table :is(tbody, tfoot) td:first-child::before { display: none; }
     /* Ligne vide / message (colspan) */
-    .responsive-table tbody td[data-full] { display: block; text-align: center; border: 0 !important; }
-    .responsive-table tbody td[data-full]::before { display: none; }
+    .responsive-table :is(tbody, tfoot) td[data-full] { display: block; text-align: center; border: 0 !important; }
+    .responsive-table :is(tbody, tfoot) td[data-full]::before { display: none; }
     .responsive-table tbody tr:has(td[data-full]) { border: 0; background: transparent; }
-    .responsive-table tbody td[data-label=""]::before { display: none; }
+    .responsive-table :is(tbody, tfoot) td[data-label=""]::before { display: none; }
+    .responsive-table tfoot td:empty { display: none; }
+    .responsive-table tfoot td[data-full] { text-align: left; }
+    .responsive-table tfoot tr:has(td[data-full]) { background: var(--surface-secondary); }
   }
   /* Network pill: fixed on the right, just above the 80dp navigation bar, so
      it stays put while the content scrolls. Screens without the bar (login)

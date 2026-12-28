@@ -165,7 +165,7 @@ export default function TicketTypesPage() {
                   size="sm"
                   onClick={() => handleToggleActif(t)}
                 >
-                  {t.actif ? <PauseCircle className="w-4 h-4 mr-1.5" /> : <PlayCircle className="w-4 h-4 mr-1.5" />}
+                  {t.actif ? <PauseCircle className="w-4 h-4" /> : <PlayCircle className="w-4 h-4" />}
                   {t.actif ? 'Désactiver' : 'Activer'}
                 </WriteButton>
               </div>

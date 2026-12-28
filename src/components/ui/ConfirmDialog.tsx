@@ -109,7 +109,7 @@ export function ConfirmHost() {
           <button
             type="button"
             onClick={() => close(false)}
-            className={buttonVariants({ variant: 'tertiary' })}
+            className={cn(buttonVariants({ variant: 'tertiary' }), 'max-sm:w-full')}
           >
             {request.cancelLabel || 'Annuler'}
           </button>
@@ -117,7 +117,7 @@ export function ConfirmHost() {
             type="button"
             autoFocus
             onClick={() => close(true)}
-            className={buttonVariants({ variant: danger ? 'danger' : 'primary' })}
+            className={cn(buttonVariants({ variant: danger ? 'danger' : 'primary' }), 'max-sm:w-full')}
           >
             {request.confirmLabel || 'Confirmer'}
           </button>

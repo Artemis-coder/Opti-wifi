@@ -280,7 +280,7 @@ export function PosAccessCard({ pos, account, onChanged, limits }: PosAccessCard
             Envoyer les accès par e-mail
           </label>
           )}
-          <div className="flex gap-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+          <div className="btn-row">
             <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>
               Annuler
             </Button>

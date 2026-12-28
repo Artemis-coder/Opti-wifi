@@ -22,7 +22,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <div className="flex w-full flex-col gap-1.5">
         {label && (
           <label htmlFor={inputId} className={cn('label', props.required && 'label--required')}>
-            {label}
+            {/* L'astérisque vient de label--required : pas deux fois */}
+            {props.required ? label.replace(/\s*\*$/, '') : label}
           </label>
         )}
         <div className="relative flex items-center">

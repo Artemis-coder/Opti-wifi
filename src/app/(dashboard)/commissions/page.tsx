@@ -137,10 +137,10 @@ export default function CommissionsPage() {
                         <Receipt className="w-4 h-4" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-foreground">
                           {formatDateOnlyFR(c.date)}
                           {isTop && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-semibold text-warning-soft-foreground">
+                            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-warning-soft px-2 py-0.5 text-xs font-semibold text-warning-soft-foreground">
                               <Award className="w-3 h-3" /> La plus élevée
                             </span>
                           )}
@@ -150,7 +150,7 @@ export default function CommissionsPage() {
                           {c.collector ? ` · par ${c.collector}` : ''}
                         </span>
                       </span>
-                      <span className="text-sm font-semibold tabular-nums text-success-soft-foreground">
+                      <span className="shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums text-success-soft-foreground">
                         +{money(c.commission)}
                       </span>
                     </Link>

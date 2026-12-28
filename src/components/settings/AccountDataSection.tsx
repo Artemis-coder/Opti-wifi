@@ -299,7 +299,7 @@ export function AccountDataSection({ organizationName, isAdmin }: { organization
             autoComplete="current-password"
           />
 
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row justify-end pt-1">
+          <div className="btn-row btn-row-auto justify-end pt-1">
             <Button type="button" variant="outline" onClick={closeModal}>
               Annuler
             </Button>

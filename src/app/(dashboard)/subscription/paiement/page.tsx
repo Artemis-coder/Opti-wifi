@@ -119,7 +119,7 @@ function PaymentReturn() {
           {data.license_end_date ? ` jusqu'au ${new Date(data.license_end_date).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })}` : ''}.
           {data.reference ? ` Référence du paiement : ${data.reference}.` : ''}
         </p>
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row justify-center">
+        <div className="btn-row btn-row-auto justify-center">
           {data.invoice_id && (
             <Link href={`/subscription/invoices/${data.invoice_id}`} className={buttonClassName({ variant: 'outline', size: 'md' })}>Voir la facture</Link>
           )}
@@ -136,13 +136,13 @@ function PaymentReturn() {
           Validez le paiement de {amount} sur votre téléphone si ce n&apos;est pas déjà fait. Cette page se met à jour toute seule ;
           votre licence s&apos;activera dès la confirmation, même si vous la fermez.
         </p>
-        <div className="flex flex-col sm:flex-row gap-2 justify-center">
+        <div className="btn-row btn-row-auto justify-center">
           <Button variant="outline" onClick={check} isLoading={checking}>
             {!checking && <RefreshCw className="w-4 h-4" />} Vérifier maintenant
           </Button>
           {data.checkout_url && (
-            <a href={data.checkout_url}>
-              <Button variant="ghost">Revenir à la page de paiement</Button>
+            <a href={data.checkout_url} className={buttonClassName({ variant: 'ghost' })}>
+              Revenir à la page de paiement
             </a>
           )}
         </div>

@@ -101,10 +101,12 @@ export function PaymentHistory() {
                     <span className="block text-xs text-muted truncate">
                       {shortDate(p.paid_at || p.created_at)} · {paymentMethodLabel(p.network)}
                     </span>
+                  {/* Téléphone : montant sous le forfait, pour laisser la place au nom */}
+                  <span className="mt-0.5 block text-sm font-semibold text-foreground tabular-nums sm:hidden">{formatPaymentAmount(p.amount, p.currency)}</span>
                   </span>
-                  <span className="text-sm font-semibold text-foreground tabular-nums whitespace-nowrap">
-                    {formatPaymentAmount(p.amount, p.currency)}
-                  </span>
+                  <span className="hidden text-sm font-semibold text-foreground tabular-nums whitespace-nowrap sm:block">
+                  {formatPaymentAmount(p.amount, p.currency)}
+                </span>
                   <ChevronRight className="w-4 h-4 shrink-0 text-muted" />
                 </Link>
               </li>

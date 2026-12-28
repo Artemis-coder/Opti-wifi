@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <strong>Version actuelle : v1.29.0</strong> — <a href="./RELEASE_NOTES_v1.29.0.md">notes de version</a>
+  <strong>Version actuelle : v1.29.1</strong> — <a href="./RELEASE_NOTES_v1.29.1.md">notes de version</a>
 </p>
 
 ---
@@ -333,6 +333,7 @@ Schéma et migrations : `supabase/neon_schema.sql` puis `supabase/migrations/*.s
 
 | Version | Contenu |
 |---|---|
+| [**v1.29.1**](./RELEASE_NOTES_v1.29.1.md) | Tous les écrans revus sur téléphone : plus de bouton, texte ou montant coupé |
 | [**v1.29.0**](./RELEASE_NOTES_v1.29.0.md) | Écrans « Oups ! » quand la connexion manque ou qu'OptiSpace ne répond pas |
 | [**v1.26.2**](./RELEASE_NOTES_v1.26.2.md) | Qualité du code : 0 erreur ESLint, sans changement de comportement |
 | [**v1.26.1**](./RELEASE_NOTES_v1.26.1.md) | Correctif de sécurité Next.js 16.4.6, rotation automatique des sauvegardes Neon |

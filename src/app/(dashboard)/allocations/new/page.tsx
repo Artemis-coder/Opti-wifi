@@ -161,7 +161,7 @@ const addLine = () => {
               <>Pour effectuer une allocation de stock, vous devez d&apos;abord avoir configuré au moins un <strong>Point de Vente</strong> et un <strong>Type de Ticket</strong>.</>
             )}
           </p>
-          {!isCollector && <div className="flex gap-3 pt-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+          {!isCollector && <div className="btn-row pt-2">
             {posList.length === 0 && (
               <Link href="/pos" className={buttonClassName({ variant: 'secondary', size: 'sm'})}>
                   <Plus className="w-4 h-4" /> Créer un POS
@@ -196,7 +196,7 @@ const addLine = () => {
                   }))}
                   placeholder="Sélectionner un point de vente..."
                   title="Point de Vente Cible"
-                  searchPlaceholder="Rechercher par nom ou ville..."
+                  searchPlaceholder="Nom ou ville…"
                   leadingIcon={<Store className="w-4 h-4 text-success-soft-foreground" />}
                 />
               </div>
@@ -217,7 +217,7 @@ const addLine = () => {
 
                 {lines.map((line, index) => (
                   <div key={index} className="flex items-start gap-3 p-3 bg-surface-secondary rounded-xl">
-                    <div className="flex-1 space-y-2">
+                    <div className="min-w-0 flex-1 space-y-2">
                       <CustomSelect
                         value={line.ticketTypeId}
                         onChange={(val) => updateLine(index, 'ticketTypeId', val)}
@@ -268,7 +268,7 @@ const addLine = () => {
                 onChange={(e) => setNotes(e.target.value)}
               />
 
-              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row pt-2 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:w-full">
+              <div className="btn-row pt-2">
                 <Button type="button" variant="outline" onClick={() => router.back()}>Annuler</Button>
                 <Button type="submit" variant="primary" isLoading={submitting}>
                   Valider l&apos;Allocation

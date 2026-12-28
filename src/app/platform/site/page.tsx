@@ -146,16 +146,16 @@ function SiteContentEditor() {
             {updatedAt && ` Dernière modification : ${new Date(updatedAt).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}.`}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="btn-row btn-row-auto">
           <a
             href={SITE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl border border-border text-sm font-semibold text-foreground hover:bg-surface-secondary flex-1 sm:flex-none"
+            className="inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl border border-border text-sm font-semibold text-foreground hover:bg-surface-secondary"
           >
             <ExternalLink className="w-4 h-4" /> Voir le site
           </a>
-          <Button onClick={save} variant="secondary" className="flex-1 sm:flex-none" isLoading={saving} disabled={!dirty}>
+          <Button onClick={save} variant="secondary" isLoading={saving} disabled={!dirty}>
             <Save className="w-4 h-4" /> Enregistrer
           </Button>
         </div>
