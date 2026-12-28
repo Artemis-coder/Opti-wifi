@@ -1,8 +1,9 @@
 # OptiSpace v1.29.1 — Tous les écrans revus sur téléphone
 
-**Date :** 27 décembre 2026
+**Date :** 28 décembre 2026
 **Production :** https://www.optiwifi.site
 **Depuis :** v1.29.0 (27/12/2026)
+**PR de mise en production :** #114
 
 Aucune migration, aucune variable d'environnement, aucune dépendance ajoutée. Aucun changement de calcul ni de droits : seulement l'affichage.
 
@@ -48,4 +49,4 @@ Aucune migration, aucune variable d'environnement, aucune dépendance ajoutée. 
 - Relecture visuelle par un agent UI, avant et après comparés.
 - 13 tests automatiques (`npm run offline:test`), `tsc` et ESLint sans erreur, build réussi.
 - Pas vérifié : un vrai téléphone et de vrais comptes.
-
+- Sauvegarde faite avant la PR : snapshot Neon `backup-2026-12-28-v1.29.1` de la branche production (28/12/2026 00:09 UTC), sans suppression.
